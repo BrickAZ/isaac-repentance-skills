@@ -5,21 +5,9 @@ description: Work with `.anm2` visual assets for Binding of Isaac Repentance mod
 
 # Isaac ANM2 Visuals
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill for `.anm2` visual work in Isaac Repentance mods.
 
@@ -33,7 +21,7 @@ Before editing or writing a prompt, first translate the user's visual request in
 
 In an unfamiliar mod, use `isaac-mod-context` first to discover the asset root, XML files, bootstrap/load files, and any existing visual route. Do not assume `resources/`, `content/costumes2.xml`, or `main.lua`.
 
-If the user supplies no project file tree, choose only the visual carrier. Leave asset paths, animation names, callback owners, and registration files as discovery requirements or `TBD`; do not invent source-like paths in an implementation prompt.
+If the user supplies no project file tree, choose only the visual carrier. Record missing asset paths, animation names, callback owners, and registration files as **Unverified — discovery required**; do not invent source-like paths in an implementation prompt.
 
 Answer these questions before choosing a route:
 
@@ -68,7 +56,7 @@ A PNG preview can show black, white, or checkerboard pixels even when the file i
 Use the deterministic builder when available:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File <skill-directory>/scripts/build-anm2-crop-manifest.ps1 -Path <actor.anm2> -Json
+pwsh -NoProfile -File "./path/to/isaac-anm2-visuals/scripts/build-anm2-crop-manifest.ps1" -Path "./path/to/actor.anm2" -Json
 ```
 
 The manifest proves technical crop/layer/frame facts only. It does not decide the character design, Alpha policy, identity, proportion, or whether the PNG looks correct at native `1x`.
@@ -83,7 +71,7 @@ A spritesheet is not one visual unit for acceptance. Read the actual ANM2 and bu
 
 A weapon is a theme, not a resource route:
 
-- **Weapon appearance** means a world/combat or player-body visual. Its carrier remains `TBD` until the project proves costume, familiar, Lua Sprite, or registered-entity ownership. It is not a HUD, EID, colored-collectible, or ESC icon by default.
+- **Weapon appearance** means a world/combat or player-body visual. Discover whether the current owner is a costume, familiar, Lua Sprite, or registered entity. It is not a HUD, EID, colored-collectible, or ESC icon by default.
 - **Weapon icon** means a UI/native-surface asset. HUD, EID, colored collectible art, ESC My Stuff, and other menus are separate surfaces; if the user does not name one, keep the display surface `TBD` rather than defaulting to `32x32` or a world appearance.
 - If one design needs both an animated weapon appearance and an icon, create two resource-purpose cards. They may share art direction or be derived from one source illustration, but they need separate export sizes and discovered loading/mapping routes.
 - If any card field is `TBD`, do project discovery before generating pixels or proposing a file path.
@@ -179,9 +167,9 @@ is required.
 - Inspect a current-project costume XML and matching `.anm2` only when the project actually uses costumes.
 - Inspect a current-project `items.xml` root `deathanm2` and its matching item-sketch ANM2 only when ESC, collection-page, or Last Will art is requested.
 
-## Final Review
+## Completion Checks
 
-Before saying the visual work is complete, report:
+Review the following where relevant to the change:
 
 - The selected route.
 - For a death portrait, the `items.xml` root `deathanm2`, ANM2/spritesheet, declared-local-id-to-frame mapping or blocked/migration state, confirmation that no runtime/global ItemConfig ID was used, and requested native surfaces.

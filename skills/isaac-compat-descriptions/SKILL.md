@@ -5,21 +5,9 @@ description: Handle optional dependency compatibility and player-facing descript
 
 # Isaac Compatibility And Descriptions
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill for optional mod integrations and player-facing text surfaces.
 
@@ -99,9 +87,9 @@ Before editing or writing a prompt:
 - Required tests or manual checks:
 ```
 
-## Final Review
+## Completion Checks
 
-Before saying the work is complete, report:
+Review the following where relevant to the change:
 
 - Which text and compatibility surfaces were touched.
 - Which optional dependency gates were used.
@@ -109,8 +97,3 @@ Before saying the work is complete, report:
 - Which languages were updated.
 - For a static XML route, which templates and active targets were synchronized, the checker result, and the restart boundary.
 - Any compatibility behavior that still needs in-game verification.
-
-
-When any active `TBD` remains, the **last section** of the response must be
-`**User decisions required**`. Repeat every unresolved decision there, even if
-it appeared in a table above; do not end on a validation matrix.

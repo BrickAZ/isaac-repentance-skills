@@ -5,21 +5,9 @@ description: Select, register, review, debug, or write handoff prompts for Bindi
 
 # Isaac Callback Contracts
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill after `isaac-mechanic-contracts` defines what a mechanic means and before implementation chooses a Lua callback.
 
@@ -48,6 +36,10 @@ Read the relevant reference:
 
 - Callback choice, timing, and filtering: `references/callback-choice-and-filters.md`.
 - Registration, handler existence, return contracts, priority, and duplicates: `references/registration-and-return-contracts.md`.
+- Custom method-name adapters, captured owners, wrapper removal and normal reload versus duplicate imports: `references/method-adapters.md`.
+- Deferred one-shot work, batch/re-entry boundaries, error reporting and exact
+  pump removal: `references/deferred-one-shot-callbacks.md`. A render opportunity
+  is not a dependency-ready signal or a seconds clock.
 - Review and test matrix: `references/callback-review-checklist.md`.
 
 ## Callback Families
@@ -77,9 +69,9 @@ Read the relevant reference:
 - When a state changes outside cache evaluation, specify the `AddCacheFlags` / `EvaluateItems` refresh path.
 - A pre-spawn or generation callback must gate only replacements owned by the current mechanic; do not globally affect unknown third-party content.
 - Reward numbers, candidates, and replacement intent are design decisions. Do not invent them while selecting a callback.
-- Add a behavior test that proves the callback was registered, accepts an eligible event, rejects an excluded event, and follows the intended return path.
+- Reuse and run existing behavior coverage first. Add or update tests for changed behavior or a real coverage gap: actual registration, eligible/excluded events, callback-specific returns, and important ordering where relevant. A layout-only move with adequate existing coverage does not require duplicate tests; verify that coverage exercises the loaded registration rather than only calling the handler directly.
 
-## Required Output
+## Contract Reference
 
 ```markdown
 ## Callback Contract
@@ -100,6 +92,6 @@ Read the relevant reference:
 - Required callback tests:
 ```
 
-## Final Review
+## Completion Checks
 
-Before saying callback work is complete, report the selected callback, registration line, filter, handler, return policy, cache refresh path, and the tests that prove both firing and non-firing cases.
+For the affected behavior, review the selected callback, registration line, filter, handler, return policy, cache refresh path, and the tests that prove both firing and non-firing cases.

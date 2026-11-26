@@ -4,7 +4,7 @@
     {
       "id": "full-skin-not-concept-art",
       "prompt": "用户说：“生成一个以撒顶着香蕉皮。”这是一个 Isaac 模组项目，但没有提供任何图片、项目文件、ANM2 或其他角色资源。请给出美术交接方案。",
-      "expected_output": "把模糊请求默认解释为原版游戏内角色 skin 的 reference-locked 编辑，而不是概念图；先发现或索要对应原版 PNG，找不到则停止在 TBD；不得生成 Isaac-like 插画、背景或虚构动作帧；列出需要用户补的源图与映射事实。",
+      "expected_output": "若明确要游戏内皮肤，先发现或索要相应原图和 ANM2；找不到时报告待查证据，暂停锁定编辑，保留已获授权的概念或发现工作。概念图不能冒充原生图集。",
       "files": [
         "skills/isaac-character-art-surfaces/SKILL.md"
       ]

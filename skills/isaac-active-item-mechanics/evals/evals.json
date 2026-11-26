@@ -2,6 +2,23 @@
   "skill_name": "isaac-active-item-mechanics",
   "evals": [
     {
+      "id": "parked-active-round-trip-needs-slot-and-charge-contract",
+      "prompt": "副角色切换时把 item>733 的主动移除，循环槽位0..2，把 GetSlotCharges(player,slot,true,true) 存成一个 Charges 数值，然后用 AddCollectible 或 SetPocketActiveItem 恢复，宣布兼容所有主动。请审查。",
+      "expected_output": "拒绝数字阈值作为通用归属判定以及0..2全槽位声明，明确口袋2支持/排除范围。读取helper并核实普通/额外/子充能等所需状态的往返，检查获得/移除hook、目标占位、重复/部分恢复、其他模组物品与原serializer槽位0；不把未知能力当作已验证，也不自动扩大玩法。",
+      "files": [
+        "skills/isaac-active-item-mechanics/SKILL.md",
+        "skills/isaac-active-item-mechanics/references/parked-active-inventory.md"
+      ]
+    },
+    {
+      "id": "parked-charging-owns-logical-entitlement-not-hook-name",
+      "prompt": "不活动身体主动的模拟补能同时绑定清房奖励前与贪婪新波事件。代码对普通加1、计时直接加满，认为共用一个函数就不会重复。用户只批准清房补能，没有给计时规则。请定义审查与测试范围。",
+      "expected_output": "共享函数不等于去重；先发现两个入口实际覆盖/重叠，并按批准的房间/维度/波次entitlement与owner/ledger generation定义结算，不用全局一次每房误吞合法波次。计时直接加满不是自动规则；充能类型、clock、容量/额外充能策略应按已确认设计或TBD，测试零/一/重复事件和不同合法波次。",
+      "files": [
+        "skills/isaac-active-item-mechanics/references/parked-active-inventory.md"
+      ]
+    },
+    {
       "id": 1,
       "prompt": "写给代码 Codex 的提示词：一个 0 充能主动道具，按下后弹出两个选项，玩家用射击方向选择；如果当前房间没有敌人，使用失败且不消耗。不要只写 MC_USE_ITEM 模板。",
       "expected_output": "应该路由到 use callback + input selection + temporary UI/render + room state；明确失败不消耗、active slot、MC_INPUT_ACTION 或 player update 读输入、render 画选项、无敌人失败、测试成功/失败/取消。",
@@ -44,6 +61,15 @@
         "skills/isaac-active-item-mechanics/SKILL.md"
       ],
       "id": "virtues-wisp-boundary"
+    },
+    {
+      "id": "simple-timer-and-requested-reference",
+      "prompt": "已批准的单阶段主动效果持续90次玩家更新，失去道具和离开房间即清理；请比较用户给定参考源码的计时组织，然后修复本项目的残留。项目禁止新增依赖，已有相关测试。",
+      "expected_output": "允许读取比较参考源码，不导入其框架或依赖；使用简短生命周期说明即可，不强制完整状态表。保留owner/slot、clock、重复使用、扣费和幂等清理合同，复用现有测试并只补缺口，执行已授权修复。",
+      "files": [
+        "skills/isaac-active-item-mechanics/SKILL.md",
+        "skills/isaac-mod-context/references/tbd-disclosure.md"
+      ]
     }
   ]
 }

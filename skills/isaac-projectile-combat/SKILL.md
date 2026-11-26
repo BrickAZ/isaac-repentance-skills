@@ -1,25 +1,13 @@
 ---
 name: isaac-projectile-combat
-description: "Design, implement, review, or write handoff prompts for Binding of Isaac Repentance player- or familiar-owned combat projectiles: custom tears, lasers, knives, bombs, and projectile-like attack entities. Use this whenever a mechanic fires, spawns, converts, marks, updates, redirects, splits, reflects, destroys, or handles collision/damage for a player/familiar attack; when MC_POST_FIRE_TEAR, tear/laser/knife update, collision, SpawnerEntity, EntityRef, tear flags, projectile ownership, repeated hits, or attack cleanup are involved. Use isaac-mod-context first in an unfamiliar project. Boss/NPC attack AI remains isaac-npc-boss-ai. 中文触发：泪弹、子弹、激光、飞刀、投射物、发射、分裂、反弹、命中、弹幕、SpawnerEntity、EntityRef、泪弹旗标、使魔射击、玩家攻击。"
+description: "Use when an Isaac player- or familiar-owned tear, laser, knife, bomb or attack projectile needs creation, ownership, source credit, split, reflection, collision, repeated-hit or cleanup logic. 中文触发：玩家或使魔投射物、泪弹、激光、飞刀、分裂、反弹、命中、伤害归属。"
 ---
 
 # Isaac Projectile Combat
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill when the primary mechanic is a combat projectile owned by a
 player or familiar.
@@ -126,7 +114,7 @@ Read `references/projectile-ownership.md` before implementation.
   owned.
 - Reward spawning after a projectile dies belongs to `isaac-rewards-pickups`.
 
-## Required Output
+## Contract Reference
 
 ```markdown
 ## Projectile Combat Contract
@@ -146,9 +134,9 @@ Read `references/projectile-ownership.md` before implementation.
 - Tests and in-game checks:
 ```
 
-## Final Review
+## Completion Checks
 
-Read `references/projectile-review-checklist.md` before completion. Report the
+Read `references/projectile-review-checklist.md` before completion. Review the
 creation authority, ownership proof, exact source route, callbacks, damage and
 repeat-hit guard, cleanup behavior, compatibility boundary, and the automated
 versus in-game checks.

@@ -2,6 +2,23 @@
   "skill_name": "isaac-players-characters",
   "evals": [
     {
+      "id": "custom-child-creation-is-not-last-player-ownership",
+      "prompt": "模组用 ExecuteCommand(addplayer) 生成副角色，然后直接取 GetPlayer(GetNumPlayers()-1)，设置 Parent 和相同 ControllerIndex、刷新 HUD。项目支持两名独立玩家各有副角色，命令失败时也执行绑定。请审查，不实现。",
+      "expected_output": "区分模组副体、原生双子和独立合作玩家；要求核实实际创建结果、归属和输入/HUD各项后置条件。最后一个玩家只是候选，失败/歧义不得认领、改写或删除已有玩家；重复初始化不得重复生成。",
+      "files": [
+        "skills/isaac-players-characters/SKILL.md",
+        "skills/isaac-players-characters/references/custom-partner-topology.md"
+      ]
+    },
+    {
+      "id": "controller-prompt-is-versioned-evidence-not-api-ban",
+      "prompt": "群友说 SpawnCoPlayer2 会提醒连接手柄，所以建议所有项目永久禁用它，统一改用 addplayer。目标模组没有声明 REPENTOGON。请判断这条通用规则是否成立。",
+      "expected_output": "不把一次聊天报告变成永久禁用规则，也不静默新增 REPENTOGON 依赖。核实目标游戏/扩展版本、调用签名、时机、角色类型和设备状态；文档存在该 API 不等于证明所有上下文行为。addplayer 只能是经过目标环境验证的项目方案。",
+      "files": [
+        "skills/isaac-players-characters/references/custom-partner-topology.md"
+      ]
+    },
+    {
       "id": 1,
       "prompt": "给模组新增一个可选角色：开局有一张自定义卡，死亡后本层第一次复活。用户没说里角色、初始血量和 Birthright。先写实现合同。",
       "expected_output": "应该先发现 players.xml、player id、开局授予边界和现有复活逻辑；把里角色、血量和 Birthright 标为 TBD；将自定义卡交给 cards-pockets，将复活状态交给 state-lifecycle。",

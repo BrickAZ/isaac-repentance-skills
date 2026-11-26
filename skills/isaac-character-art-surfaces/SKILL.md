@@ -1,35 +1,30 @@
 ---
 name: isaac-character-art-surfaces
-description: Plan, generate, review, or write a handoff prompt for Binding of Isaac Repentance custom-player art across its actual native surfaces, including player hair, head decorations, costume art proportions, and full skins. Use this whenever the user asks for character art, player sprites, hair or head accessories, an Isaac reskin, character skin, character portrait, player name image, character-select portrait, co-op portrait, death portrait, or wants generated player art to match a supplied vanilla sprite. Use isaac-anm2-visuals for ANM2/template hookup and isaac-players-characters for players.xml/character behavior. 中文触发：角色素材、角色美术、角色贴图、人物贴图、角色皮肤、头发、头饰、角色挂饰、costume美术、以撒换皮、人物立绘、角色头像、角色选择头像、合作头像、角色肖像、角色名称图。
+description: "Use when a named Isaac character skin, costume, portrait, name image, select/co-op/death icon or head decoration needs art or native-size visual review. 中文触发：以撒换皮、角色皮肤、头发、头饰、角色肖像、名称图、选择/合作头像。"
 ---
 
 # Isaac Character Art Surfaces
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 This skill owns the art brief and native-surface matrix for a playable character. It does not register a player, edit `players.xml`, select a gameplay mechanic, or wire an ANM2. Route those parts to `isaac-players-characters` and `isaac-anm2-visuals` after the art surfaces are defined.
-## Default: Original-First, Not Concept Art
+## Match the Request
 
-In an Isaac modding request, interpret vague wording such as "generate an Isaac wearing [feature]", "make a character with [feature]", or "change Isaac into [theme]" as a request to adapt an original game art surface, not a request for independent character illustration.
+Use one row for a single requested surface. A path, dimension, or crop question
+needs only the relevant source/consumer evidence. Use a surface matrix for
+multiple requested surfaces, the player crop manifest for an affected atlas,
+and the delivery lifecycle when pixels are being generated, edited or accepted.
+
+## Original-First Editing
+
+For art meant to appear in the mod, start from the matching native surface and the user’s requested design. A request for concept art can be handled at the concept stage.
 
 - When the requested surface is not named, treat an in-run player skin as the provisional primary surface. Do not silently add portraits, menus, death art, costumes, or HUD art.
 - First discover the matching original surface in the local Repentance installation or the target project's existing override. Use that original PNG as the only edit input.
 - Generate an asset only after the original input, target surface, and approved changed feature are available. The default operation is an in-place, reference-locked edit of that source.
-- If the original source cannot be found or supplied, do **not** generate an "Isaac-like," "original-style," concept-art, 3D, painted, posed, or enlarged substitute. Report the missing source as **`TBD — user decision required`** and stop before image generation.
+- If the reference needed for a locked edit cannot be found, record it as **Unverified — discovery required**, identify the needed source, and pause that edit until it is available.
 - A user may explicitly request a brand-new, non-original visual design. Treat that as an opt-in exception, label it as a new surface-specific asset, and still require an explicit target surface and canvas before generating pixels.
 
 The reason is functional: a game mod needs a PNG that preserves the original carrier's grid, animation contract, and pixel language. A visually pleasing illustration cannot replace that game asset.
@@ -42,7 +37,7 @@ Read [references/character-surface-matrix.md](references/character-surface-matri
 
 ## Delivery Status And Generator Boundary
 
-Every requested surface must move through an explicit evidence state: `semantic-reference` -> `generation-candidate` -> `native-conformed` -> `static-validated` -> `native-1x-reviewed` -> `in-game-verified` -> `user-approved`. Do not skip from an attractive generated image to a completion claim.
+For a generated or edited surface, record the latest demonstrated state: `semantic-reference` -> `generation-candidate` -> `native-conformed` -> `static-validated` -> `native-1x-reviewed` -> `in-game-verified` -> `user-approved`. Do not skip from an attractive generated image to a completion claim.
 
 An exact size written in an image-generation prompt is intent, not a guarantee. After generation, measure and report **requested canvas**, **actual generated canvas**, and **final native canvas** separately. A mismatch remains `generation-candidate`; never uniformly shrink a generated illustration or atlas into a native player sheet. Rebuild or edit the approved design on the exact native edit target and real crop manifest.
 
@@ -60,7 +55,7 @@ When the user supplies an official or project-owned sprite reference and asks to
 - Do not mistake one ANM2 crop for a full playable-character skin. Crop size is not universal: a `512x512` player atlas can mix `32x32`, `64x64`, offset, overlapping, and deliberately blank crop regions. Read the actual target ANM2 before deciding what must be edited.
 - Do not fabricate missing directions or action frames from one crop. Request the complete sheet, the actual crop manifest, or the user's approval for an explicitly limited deliverable.
 
-If no source reference exists, stop before generation and request or discover the matching original source. Do not convert that absence into an “original-style” new asset. A wholly new surface-specific asset is allowed only after the user explicitly opts out of Original-First mode; then use the official frame size only as a suggested export baseline and keep the target atlas/mapping as `TBD` until discovered.
+A requested new design can use official baselines for planning. Establish the target canvas, atlas and mapping from the actual consumer before integration.
 
 ## Player-Skin Crop Manifest And Delivery Scope
 
@@ -206,9 +201,10 @@ Automated checks should report pass/fail separately from visual review:
 - Drawing into intentional transparent placeholder slots: creates artifacts or conflicts with a later costume layer.
 - Adding a Null Costume without lifecycle/priority review: decorations duplicate, disappear after refresh, or are hidden by item costumes.
 - Calling a base-atlas pass “complete” while another ANM2 spritesheet such as a ghost state remains unreviewed.
-## Required Surface Matrix
+## Requested Surface Matrix
 
-Before generation, output this matrix. Mark non-requested rows as unchanged; do not silently generate them.
+For a generation brief or full review, use only the requested rows. For a
+single-surface change a one-row summary is sufficient.
 
 | Surface | Requested? | Source/reference | Output canvas | Carrier/mapping evidence | Acceptance check |
 | --- | --- | --- | --- | --- | --- |
@@ -227,7 +223,7 @@ For each requested row, state all of the following before pixels are generated:
 
 - Exact surface and player/variant identity.
 - Whether it is a reference-locked edit or a new surface-specific asset.
-- Source image path and its measured dimensions; `TBD` when absent.
+- Source image and measured dimensions, or the specific evidence gap.
 - Exact output canvas and whether it is a whole atlas or a single source cell.
 - Requested canvas, actual generated canvas, final native canvas, and current delivery state. Do not fill the final native value before native conformance.
 - The approved changed feature and the protected regions/frame cells.
@@ -249,7 +245,7 @@ For a single crop, state its exact source rectangle and animation users from the
 - A `144x144` player portrait, `192x64` name image, `48x48` select portrait, and `32x32` co-op portrait are different assets with different atlas routes.
 - Do not turn a character-select icon, co-op icon, or death portrait into an in-run sprite sheet, or vice versa.
 - Do not overwrite a shared official atlas merely because an output uses the same frame size. Discover the current project's own atlas/ANM2/mapping first.
-- A candidate cannot be called final merely because its canvas, Alpha, or frame grid passes. Require the named delivery states through native `1x`, the actual in-game consumer, and user approval.
+- An asset can be delivered at the requested stage. Report native `1x` review, actual consumer proof and user acceptance separately when those stages are in scope.
 - Treat a custom costume or extra body layer as a separate asset. It may need the same visual language, but it does not inherit the base skin's dimensions or frame sequence without ANM2 evidence.
 
 ## Handoff
@@ -258,8 +254,10 @@ For a single crop, state its exact source rectangle and animation users from the
 - Use `isaac-players-characters` for registered player identity, `players.xml`, starting kit, co-op behavior, and all character gameplay.
 - Use `isaac-testing-debugging` for per-surface in-game proof.
 
-## Final Review
+## Completion Checks
 
-Report every requested surface, its source and output dimensions, requested/actual/final canvases, current delivery state and full generation audit, whether it was reference-locked, the protected regions and discovered crop manifest, the remaining mapping work, and separate in-game checks for each requested surface. Do not say a player skin works merely because a menu portrait looks correct.
-
-When any active `TBD` remains, the **last section** must be **User decisions required** and repeat every unresolved source, surface, variant, mask, mapping, or acceptance decision.
+Review the affected surface, its relevant source/consumer evidence, work
+performed and achieved verification stage. Use the full generation audit
+only for a full generation or conformance handoff. Ask about an unresolved
+design choice only when it affects the next dependent action, following the
+shared decision policy.

@@ -2,6 +2,47 @@
   "skill_name": "isaac-testing-debugging",
   "evals": [
     {
+      "id": "deferred-tests-execute-queue-adapter-and-negative-controls",
+      "prompt": "延时测试只直接调用func两次；假时钟每render固定1/60秒，provider恒ready。测试全绿，所以宣布一次性、无泄漏、下帧执行和秒级准确。怎样修验证？",
+      "expected_output": "执行真实queue/factory和注册adapter，断言任务计数、取消/报错清理、精确wrapper、foreign preservation、nested批次/重入、stale owner；假时钟不折叠render与logic。对无校验/重入/错引用的错误实现作negative controls。单独测试实际timer与provider ready/absent/timeout，模型不证明native时序。",
+      "files": [
+        "skills/isaac-testing-debugging/SKILL.md",
+        "skills/isaac-testing-debugging/references/deferred-task-regressions.md"
+      ]
+    },
+    {
+      "id": "nil-error-and-batch-model-are-not-complete-runtime-proof",
+      "prompt": "队列把pcall返回的err直接追加到数组。任务error(nil)后无日志。另有共享pump示例检查通过，Agent准备宣布所有生命周期和N秒延迟都已实测。请审查。",
+      "expected_output": "nil错误值直接数组追加会丢失失败entry，应记录独立failure记录并验证报告与消耗。无timer的纯Luaqueue只能证明其批次/取消/错误等路径，不证明真实秒数、暂停、native分发或卸载。新增eval定义和正确无skill对照都不能虚报执行或准确率提升。",
+      "files": [
+        "skills/isaac-testing-debugging/references/deferred-task-regressions.md",
+        "skills/isaac-callback-contracts/references/deferred-one-shot-callbacks.md"
+      ]
+    },
+    {
+      "id": "paired-fixtures-must-expose-misidentification-and-double-credit",
+      "prompt": "双角色测试桩对任意GetPlayer(index)都返回预期副体，JSON函数原样返回表，充能只有一个数，清房只调用一次。测试全绿，可以证明续关、全槽位和多入口不重复补能了吗？",
+      "expected_output": "不能。要求失败生成时最后玩家无关、重排/重复匹配、实际serializer的0/sparse keys、支持的charge components、两个adapter命中同一entitlement与不同合法wave的反例。执行actual entrypoint/adapters并验证错误实现会失败；区分模型、agent应用与native证据。",
+      "files": [
+        "skills/isaac-testing-debugging/SKILL.md",
+        "skills/isaac-testing-debugging/references/paired-player-regressions.md"
+      ]
+    },
+    {
+      "id": "paired-native-support-needs-devices-continue-and-rebuild-evidence",
+      "prompt": "对照开发者截图补了双子生成、控制器和充能文档，两次独立Agent审查正确、Lua旧测试全过。是否可以写游戏内双角色、手柄和创世纪全面兼容？应如何报告？",
+      "expected_output": "只报告文档/既有Lua检查/独立应用各自真实证明层级，不升级成游戏内结论。提出目标build下设备、两对玩家、两种身体状态exit/continue、支持的slots/charge和Genesis矩阵。无skill对照本来正确就不宣称准确率提升，新增eval定义未执行不计通过。",
+      "files": [
+        "skills/isaac-testing-debugging/references/paired-player-regressions.md"
+      ]
+    },
+    {
+      "id": "method-adapter-native-boundary-tests",
+      "prompt": "当前测试直接调用 Item.OnUse，从未执行 AddCallback 登记的 wrapper。wrapper 会吞 false、隐藏 nil 参数，并移除错函数；开发者认为 helper 测试通过就够了。请补验证方案。",
+      "expected_output": "通过真实注册 wrapper 验证 owner/参数序列、false/nil返回、过滤/优先级、同对象方法替换、registry对象替换以及准确移除。区分纯Lua适配层与引擎派发/卸载时序，测试不把两者混同。",
+      "files": ["skills/isaac-testing-debugging/references/module-loader-regressions.md", "skills/isaac-callback-contracts/references/method-adapters.md"]
+    },
+    {
       "id": "loader-doubles-must-model-distinct-semantics",
       "prompt": "include 和 require 测试桩都直接返回同一固定表，入口只执行一次；测试通过后宣称共享模块和热重载安全。请审查。",
       "expected_output": "指出测试消除了重新执行、缓存、作用域与世代差异；执行真实模块/工厂，分别建模 include 和 require，覆盖多消费者、第二次初始化、两个根同名键和依赖未就绪；模拟通过不能证明原生 reload。",

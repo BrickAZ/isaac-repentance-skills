@@ -5,21 +5,9 @@ description: Design, implement, review, or write handoff prompts for unlock cond
 
 # Isaac Unlocks And Progression
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill when content availability changes across runs. It does not
 decide whether a reward is balanced; use `isaac-item-economy` or the user for
@@ -106,8 +94,8 @@ When an unlock achievement image is requested and the user has not supplied a co
 - Required tests and in-game checks:
 ```
 
-## Final Review
+## Completion Checks
 
-Report the condition, saved key, default/migration behavior, gate, requested
+Review the condition, saved key, default/migration behavior, gate, requested
 presentation surfaces, and tests for first completion, repeated completion,
 continue, malformed data, and a fresh profile when applicable.

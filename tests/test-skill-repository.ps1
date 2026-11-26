@@ -60,13 +60,15 @@ if ($skillDirectories.Count -eq 0) {
     Add-Failure "No skills were found under $skillsRoot"
 }
 
-$canonicalTbdLines = @(
+$retiredWorkflowRules = @(
     'Whenever an active `TBD` affects this turn''s recommendation, implementation, test plan, or completion claim',
-    'In every response that relies on one or more active `TBD`s',
-    'Give optional alternatives only as suggestions.',
-    'If safe discovery or validation can continue',
-    'Do not create artificial `TBD`s'
+    'In every response that relies on one or more active `TBD`s'
 )
+
+$manifest = Get-Content -LiteralPath (Join-Path $RepoRoot '.codex-plugin/plugin.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($manifest.skills -ne './skills/') { Add-Failure 'Plugin must load only the active skills/ directory, not deprecated/.' }
+$policyPath = Join-Path $skillsRoot 'isaac-mod-context/references/tbd-disclosure.md'
+if (-not (Test-Path -LiteralPath $policyPath -PathType Leaf)) { Add-Failure 'Shared decision/discovery policy is missing.' }
 
 foreach ($directory in $skillDirectories) {
     $skillFile = Join-Path $directory.FullName "SKILL.md"
@@ -76,13 +78,13 @@ foreach ($directory in $skillDirectories) {
     }
 
     $text = Get-Content -LiteralPath $skillFile -Raw -Encoding UTF8
-    foreach ($required in $canonicalTbdLines) {
-        if (-not $text.Contains($required)) {
-            Add-Failure "Non-canonical TBD contract in $skillFile; missing: $required"
+    foreach ($retired in $retiredWorkflowRules) {
+        if ($text.Contains($retired)) {
+            Add-Failure "Retired mandatory-response rule reintroduced in ${skillFile}: $retired"
         }
     }
     if (-not $text.Contains('tbd-disclosure.md')) {
-        Add-Failure "TBD contract does not link the canonical disclosure reference: $skillFile"
+        Add-Failure "Skill does not link the shared decision/discovery policy: $skillFile"
     }
 
     $lines = Get-Content -LiteralPath $skillFile -Encoding UTF8

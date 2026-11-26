@@ -1,25 +1,13 @@
 ---
 name: isaac-visual-style-translation
-description: "Design, generate, review, or write handoff prompts for translating an external character, theme, or visual identity across multiple Binding of Isaac: Repentance art surfaces. Use when player sprites, costumes, items, familiars, enemies or Bosses, portraits, and UI must look like one coherent source design at native 1x, or when technically valid assets still look visually inconsistent. 中文触发：美术风格转译、跨表面美术、统一角色风格、原设转以撒像素、角色道具Boss同主题、技术通过但不好看。"
+description: "Use when one source identity must read consistently across two or more Isaac art surfaces, or when native-size assets for the same design look visually inconsistent. 中文触发：跨表面美术、统一角色道具/Boss 风格、原设转以撒像素。"
 ---
 
 # Isaac Visual Style Translation
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 ## Boundary
 
@@ -34,7 +22,7 @@ It does not own:
 - XML registration, IDs, mechanics, collision, AI, callbacks, or balance: use the owning mechanic skill;
 - proving that an asset actually rendered in game: use `isaac-testing-debugging` after static checks.
 
-Use this skill as primary when the central problem is translating one source identity across two or more art surfaces or judging their shared visual language. For one character surface only, keep `isaac-character-art-surfaces` primary. For one technical ANM2/path problem only, do not load this skill.
+Use this skill as primary when the central problem is translating one source identity across two or more art surfaces or judging their shared visual language. For one character surface only, keep `isaac-character-art-surfaces` primary. A single technical ANM2/path check needs no cross-surface art workflow.
 
 Reference mods may justify this skill during maintenance, but they are never a runtime dependency, required checkout, default layout, or authority for the target project. The shipped skill must remain usable with official Repentance assets and the target project's own files alone.
 
@@ -120,9 +108,9 @@ Cross-surface consistency does not mean identical shapes or palettes. It means t
 
 Static validity cannot pass this gate. If PNG, ANM2, dimensions, paths, Alpha, and frame coverage all pass but the assets look unrelated, report **technical pass / visual fail** and do not call the art complete.
 
-## Required Preview Set
+## Preview Evidence
 
-Before visual acceptance, require:
+For a cross-surface visual acceptance review, choose the evidence that demonstrates the requested art and its consumers:
 
 - the raw transparent asset or atlas;
 - a native `1x` preview in its real or faithfully reconstructed display context;
@@ -147,7 +135,7 @@ Reject or return for revision when any of these is true unless the user explicit
 - different surfaces use unexplained, contradictory identity colors or motifs;
 - a technical validator is presented as proof of beauty, coherence, or in-game rendering.
 
-## Required Output
+## Contract Reference
 
 For planning or handoff, provide:
 

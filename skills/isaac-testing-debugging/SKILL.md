@@ -5,21 +5,9 @@ description: Debug and verify Binding of Isaac Repentance mod changes. Use this 
 
 # Isaac Testing And Debugging
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill when the task is about proof, diagnosis, or verification.
 
@@ -170,12 +158,29 @@ When changing a large, monolithic Lua entry file, include a check that parses or
 - Prefer a lightweight Isaac stub that executes the real entry file when the game cannot be launched.
 - Keep callback and asset stubs minimal; the goal is to prove the entry chunk loads and the changed handler is registered.
 
+## Paired-Player And Parked-Inventory Tests
+
+For custom extra players, controller rebinding, paired-body continue or parked
+active slots, read `references/paired-player-regressions.md`. Exercise the actual
+creation/reconstruction and event adapters, not only a hand-authored successful
+pair. Separate modelled ownership and ledger checks from native controller,
+save ordering, item hooks and Genesis evidence.
+
+## Deferred Work Tests
+
+For a one-shot callback or deferred initialization/timer helper, read
+`references/deferred-task-regressions.md`. Execute the actual documented queue
+and registration adapter; distinguish batch boundaries, time, provider readiness,
+owner invalidation and error handling. A queue model is not native timing proof.
+
 ## Module Loading And Reload Tests
 
 For loader/export changes, shared queries or cached integrations, read
 `references/module-loader-regressions.md`. Model repeated `include` execution
 separately from `require` cache hits, and exercise the actual export/installer
-instead of returning the same fixed table for both loaders. A parse or one-time
+and registered method wrapper instead of returning the same fixed table for both
+loaders. Separate method replacement from owner replacement, and validate the
+project's declared restart/reload support scope. A parse or one-time
 bootstrap pass does not prove shared identity, current closures or native reload.
 - Report separately if only an isolated helper was tested, or if no compatible Lua runner is available.
 
@@ -197,9 +202,9 @@ bootstrap pass does not prove shared identity, current closures or native reload
 - State persists or vanishes incorrectly: `isaac-state-lifecycle`, reset/save/reload plan.
 - Custom SFX call succeeds but remains silent: `isaac-audio-render-feedback`; separate XML/path/container/codec inspection, scripted dispatch, latest-log decode result, and audible in-game playback. Do not reroute a one-shot through the music manager as a decoder workaround.
 
-## Final Review
+## Completion Checks
 
-Before saying debugging is complete, report:
+Review the following where relevant to the change:
 
 - Symptom and suspected surface.
 - Checks run and outputs summarized.
@@ -213,6 +218,7 @@ Before saying debugging is complete, report:
 - For silent custom audio, the XML/manager route, container/codec evidence, scripted-call result, latest-log load/decode result, and separate audible in-game result.
 
 
-When any active `TBD` remains, the **last section** of the response must be
-`**User decisions required**`. Repeat every unresolved project fact, expected
-behavior, or required evidence there; do not end on a test plan or matrix.
+Apply the shared decision and evidence policy to remaining gaps. Investigate
+unknown project facts and report missing runtime evidence as verification limits.
+Ask the user only for an unresolved mechanic, balance, art or persistence choice
+that affects the task; do not turn technical discovery into user decisions.

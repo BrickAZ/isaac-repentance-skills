@@ -43,6 +43,9 @@ CuerLib、EID、MCM、StageAPI、REPENTOGON 等均不被默认视为必需前置
 参见 [1.3.0 角色切换更新说明](docs/character-switching-1.3.0.md)；此前的
 [1.2.0 REPENTOGON 更新说明](docs/repentogon-1.2.0.md)仍然保留。
 
+
+本轮规则修订见 [1.3.1 工作流与合同更新](docs/workflow-contracts-1.3.1.md)：建库保存详细用法、callback 紧邻函数，并取消机械路由、重复确认和固定输出格式。仓库源码仍在 `skills/`，安装位置是 `.agents/skills`；旧副本放在插件加载范围之外的 [`deprecated/`](deprecated/README.md)。
+
 ## 安装
 
 当前由仓库直接验证的方式是安装 `skills/` 下的各个 Skill 目录。仓库同时包含
@@ -56,7 +59,7 @@ GitHub URL 或插件商店按钮能够自动完成安装。
 ```powershell
 git clone https://github.com/BrickAZ/isaac-repentance-skills.git
 cd isaac-repentance-skills
-$target = Join-Path $HOME ".codex\skills"
+$target = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force $target | Out-Null
 Copy-Item -Recurse -Force ".\skills\isaac-*" $target
 ```
@@ -66,8 +69,8 @@ macOS 或 Linux：
 ```bash
 git clone https://github.com/BrickAZ/isaac-repentance-skills.git
 cd isaac-repentance-skills
-mkdir -p ~/.codex/skills
-cp -R skills/isaac-* ~/.codex/skills/
+mkdir -p ~/.agents/skills
+cp -R skills/isaac-* ~/.agents/skills/
 ```
 
 如目标位置已有同名 Skill，上述命令会更新其文件。重要的本地自定义内容应先备份。
@@ -78,7 +81,7 @@ cp -R skills/isaac-* ~/.codex/skills/
 也可以把 `skills/` 下需要的 Skill 目录复制到目标模组的：
 
 ```text
-<mod-root>/.codex/skills/
+<mod-root>/.agents/skills/
 ```
 
 这种方式只影响该项目，适合隔离测试或不希望全局安装的使用者。不要只复制

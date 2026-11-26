@@ -9,9 +9,11 @@ Before code:
 - Is the return policy verified for this exact callback type?
 - Does a changed state request the correct cache refresh?
 
-After code, test:
+After code, run the relevant existing coverage; add or update tests only for changed behavior or a coverage gap. Check these applicable invariants against actual loaded registrations, not only direct handler calls:
 
 - registration exists and handler is callable;
+- handler and binding are adjacent in one file; deferred installation preserves
+  the original phase, guard, loop and relative registration order;
 - eligible event fires once;
 - wrong item/entity/card does not fire;
 - important excluded event does not fire;

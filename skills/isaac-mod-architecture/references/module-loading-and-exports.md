@@ -61,6 +61,37 @@ an existing effect core. Preserve approved mechanics; route unclear behavior to
 - Register once per intended live instance/generation. Importing an effectful
   file twice is different from an engine-managed mod unload/reload. Discover
   which registrations the engine removes and which external systems retain.
+- Reload re-executes the bootstrap and the loading branches it reaches; it does
+  not execute every Lua file merely because the file exists. Keep native Mod
+  cleanup separate from same-instance imports and external registrations.
+
+For class helpers, method snapshots and returned state aliases, read
+[classes-and-method-dispatch.md](classes-and-method-dispatch.md). A private
+local name does not protect a mutable object returned to another consumer.
+
+## Deferred Initialization Is Not Readiness
+
+Classify the missing prerequisite before introducing a delayed function:
+
+| Prerequisite | Appropriate evidence/boundary |
+| --- | --- |
+| Another file's exports | The discovered load/assembly order or deliberate declaration/binding phase |
+| All mod scripts loaded | A matching-build script-complete event, such as declared REPENTOGON's `MC_POST_MODS_LOADED` |
+| Optional service ready later | The actual provider/version/ready contract and missing/failure behavior |
+| Current run, room or player | The relevant discovered lifecycle and current object validity |
+| Later presentation/gameplay work | A suitable callback/clock with owned task lifetime, not presumed readiness |
+
+`Mod:Load(func)` can be a project-owned deferred-call helper; the name does not
+make it `include`, `require` or an initialization barrier. Waiting one render
+does not prove that a provider is ready, and scripts-complete does not prove its
+later initialization completed. Prefer explicit dependency wiring over adding a
+new queue when ordering already solves the problem. Do not make optional
+providers mandatory or copy another mod's loader/framework.
+
+For actual one-shot dispatch and source links, read
+`../../isaac-callback-contracts/references/deferred-one-shot-callbacks.md`;
+for cancellation and stale instances, use
+`../../isaac-state-lifecycle/references/deferred-task-lifetime.md`.
 
 ## Small Query/Effect Factory
 

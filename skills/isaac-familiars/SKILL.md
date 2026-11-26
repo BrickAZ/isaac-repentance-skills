@@ -5,21 +5,9 @@ description: Design, implement, review, or write handoff prompts for custom Bind
 
 # Isaac Familiars
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill when the primary gameplay object is a familiar or companion.
 
@@ -41,7 +29,7 @@ Before editing or writing a prompt:
 6. Use `isaac-callback-contracts`, `isaac-state-lifecycle`, `isaac-testing-debugging`, and `isaac-validators` for the applicable secondary surfaces.
 
 When the target project is available, perform this discovery before listing
-facts as `TBD`. “Do not assume a path/name” requires searching for it; it does
+facts as **Unverified — discovery required**. “Do not assume a path/name” requires searching for it; it does
 not allow an Agent to skip the project and label every fact unknown.
 
 Do not require any reference mod or library checkout. Reference patterns are
@@ -160,7 +148,7 @@ Do not claim “all effects” unless every relevant flag/variant/effect has a s
 - Never spawn or delete an unknown familiar merely because it lacks a current
   mod mapping. Another mod may own it.
 
-## Required Output
+## Contract Reference
 
 ```markdown
 ## Familiar Contract
@@ -180,9 +168,9 @@ Do not claim “all effects” unless every relevant flag/variant/effect has a s
 - Tests and in-game checks:
 ```
 
-## Final Review
+## Completion Checks
 
-Read `references/familiar-review-checklist.md` before completion. Report the
+Read `references/familiar-review-checklist.md` before completion. Review the
 actual cache/spawn authority, count source, registration facts, owner route,
 callbacks, movement state, damage safeguards, lifecycle behavior, and the
 automated versus in-game checks.

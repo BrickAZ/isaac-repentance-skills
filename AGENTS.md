@@ -27,12 +27,18 @@ an Isaac mod project.
   `Unverified — discovery required` with the specific limit; do not invent facts
   or ask the user to choose them. Continue authorized independent work.
 - Reserve `TBD — user decision required` for genuinely unresolved user choices.
-  Explain their consequences and list them under `User decisions required` in
-  responses that depend on them. Stop only mutations that would make that choice;
-  accepted decisions remain authorization for routine technical implementation.
+  Explain their consequences when relevant, reuse accepted decisions and do not
+  impose a fixed heading or repeated decision list. Stop only mutations that
+  would make that choice; continue authorized independent work.
 - Do not replace user-owned design choices such as balance, pools, weights,
   unlock criteria, visual direction, or naming.
 - Distinguish static validation, isolated behavior tests, and in-game results.
   Never claim an unrun game test passed.
 - When skills appear to conflict, use project facts first and report the
   conflict rather than forcing a generic pattern.
+- `skills/` is this plugin's maintained source and sole loaded Skill directory;
+  installation copies go in the selected user's or project's `.agents/skills`.
+  `deprecated/` is a historical archive and must not be installed or routed.
+- Save detailed public-library usage with implementation and real consumers in
+  the target project. Keep touched callback bindings adjacent to their handlers
+  while preserving installation timing and all existing technical contracts.

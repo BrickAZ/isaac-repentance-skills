@@ -5,21 +5,9 @@ description: Define, implement, review, or write handoff prompts for Binding of 
 
 # Isaac Mechanic Contracts
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill before implementation when the difficult part is understanding the mechanic, not registering the content type.
 
@@ -72,9 +60,9 @@ Read the relevant reference before writing the contract:
 - Do not let a generic active-item shell decide the mechanic's semantics.
 - When a request says “like vanilla” and also requires later vanilla behavior to remain untouched, do not directly invoke the vanilla mechanism as a shortcut and then clean, close, or reset its observed internal resources. Reuse requires a discovered isolated entrypoint plus the in-game same-run non-interference proof in `references/native-mechanism-isolation.md`; otherwise use an owned independent replica or mark the combination `blocked`/`TBD`.
 
-## Required Output
+## Contract Reference
 
-Before code, write this block for a non-trivial mechanic:
+For a non-trivial mechanic, resolve the affected trigger, guard and result contract before code. Use these fields when they clarify a design or handoff; an existing approved contract or concise description is sufficient:
 
 ```markdown
 ## Mechanic Contract
@@ -99,9 +87,9 @@ Before code, write this block for a non-trivial mechanic:
 - Test matrix:
 ```
 
-## Final Review
+## Completion Checks
 
-Before saying a mechanic is complete, report:
+Review the following where relevant to the change:
 
 - The final trigger/guard/result sequence.
 - Every excluded event and why it is excluded.

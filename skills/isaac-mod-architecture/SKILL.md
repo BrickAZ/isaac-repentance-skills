@@ -5,21 +5,9 @@ description: Plan, review, or implement architecture-safe organization for Bindi
 
 # Isaac Mod Architecture
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill when the task touches module organization, load order, shared helpers, or repeated patterns across multiple Isaac content types.
 
@@ -41,9 +29,14 @@ Before moving code:
 ## Route The Architecture Work
 
 - **Loading and exports**: `include`/`require`, shared instances, returned tables/factories, public query/effect methods, namespaces and dependency cycles. Read `references/module-loading-and-exports.md`.
+- **Deferred initialization**: distinguish script-load completion, provider
+  readiness, live world context and a later dispatch opportunity in that same
+  reference. Do not add a scheduler or arbitrary render wait to hide load order.
+- **Classes and replacement**: existing class helpers, shallow inheritance, mutable prototype fields and method-versus-instance replacement. Read `references/classes-and-method-dispatch.md`; custom callback adapters belong to `isaac-callback-contracts`.
 - **Module boundaries**: when to split item/card/entity/challenge code and what each module owns. Read `references/module-boundaries.md`.
 - **Callback registration**: shared callback helpers, load order, duplicate callback prevention, per-content registration. Read `references/callback-registration.md`.
 - **Shared helpers and constants**: id maps, state helpers, RNG helpers, language helpers, asset helpers. Read `references/shared-helpers.md`.
+- **Public-library handoff**: save detailed API usage, actual consumers and appropriate checks with the implementation. Read `references/public-library-usage.md`.
 - **Implementation ownership**: distinguish bootstrap/load files from behavior owners so content skills do not regress into `main.lua`. Read `references/implementation-ownership.md`.
 - **Architecture review**: before final answer, read `references/architecture-review-checklist.md`.
 
@@ -51,9 +44,11 @@ Before moving code:
 
 - Do not refactor unrelated content while implementing one item or card.
 - Do not move working code without a verification plan.
-- Do not create a new abstraction unless it removes real duplication or matches an existing pattern.
+- Give each abstraction a concrete reason: repeated stable logic, an established project pattern, or an independent responsibility such as persistence isolation or an external-API boundary. One current consumer can be enough; avoid speculative frameworks and keep gameplay policy with its owner.
 - Preserve existing public names and mod naming quirks unless the user explicitly asks to rename them.
 - Keep callback ownership obvious. A future agent should be able to find who registers a callback and why.
+- Keep new or touched callback bindings adjacent to their handlers in the same file. Preserve existing installation order with explicit installers when necessary; follow `references/callback-registration.md`.
+- Creating or changing a public library requires persistent usage documentation in the target project in the same delivery; chat-only explanations do not satisfy the handoff. Follow the discovered project index and `references/public-library-usage.md`.
 - Before sharing a module, identify its export, instance owner, import-time side effects and registration lifetime. Private `local` values can remain private behind returned methods; neither copying the implementation nor making every helper global is required.
 - Consumers reuse the instance saved by the discovered bootstrap/registry. Re-running a stateful or registering module to fetch one method requires an explicit independent-instance contract.
 - A loader cache is not a lifecycle manager. Use `isaac-state-lifecycle` for stale references and reconstruction, `isaac-repentogon-ui` for UI ownership, and `isaac-testing-debugging` for loader/reload boundary tests.
@@ -88,9 +83,9 @@ Lua compiles a source chunk with a finite local-variable budget. A large `main.l
 - Rollback path:
 ```
 
-## Final Review
+## Completion Checks
 
-Before saying architecture work is complete, report:
+Review the following where relevant to the change:
 
 - Structural changes made.
 - Why each new file/helper exists.

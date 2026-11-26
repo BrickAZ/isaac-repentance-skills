@@ -5,21 +5,9 @@ description: Discover the actual project context of a Binding of Isaac Repentanc
 
 # Isaac Mod Context
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](references/tbd-disclosure.md).
 
 Use this skill before a generic Isaac skill assumes a mod object name, module
 layout, XML file, language variant, test command, or project-specific profile.
@@ -36,6 +24,9 @@ requested. Missing files are discovery facts, not invented existing structure.
 Selected matching-build contracts take precedence over vanilla-only assumptions.
 
 ## First Move
+
+Read the target project's instructions and its developer index, when present.
+Start from the actual checkout, not from an installed skill or a prior path.
 
 From the target mod root, inspect:
 
@@ -83,8 +74,8 @@ Before handing work to another skill, output only observed facts:
 - Unknown or ambiguous facts:
 ```
 
-If more than one `RegisterMod` object or module root exists, keep the owner as
-`TBD` until the requested content surface identifies it.
+If multiple owners are plausible, trace the load and callback path for the
+requested surface. Record an unresolved owner as **Unverified — discovery required**.
 
 ## Routes
 
@@ -106,18 +97,15 @@ If more than one `RegisterMod` object or module root exists, keep the owner as
 - Do not assume `main.lua`, `RegisterMod`, `content/`, `scripts/`, a language pair, or a test directory exists until inspected.
 - A project with only `metadata.xml` plus one or more resource roots can be a valid resource-only mod. Do not scaffold Lua or `content/` merely to satisfy a familiar layout.
 - Treat the same relative path under multiple resource roots as a version/load-condition fact to investigate, not an automatic duplicate-file error.
-- Do not infer that a PNG, XML entry, ANM2, or successful render on one native surface proves another surface uses the same chain. Keep every requested native surface as discovered or `TBD`.
-- When a target project/root is available, inspect it before marking its facts
-  `TBD`. “Do not assume” means discover actual paths and names; it does not
-  permit skipping discovery. Use `TBD` only for facts still absent or
-  ambiguous after the applicable search.
+- Do not infer that a PNG, XML entry, ANM2, or successful render on one native surface proves another surface uses the same chain. Record evidence separately for each requested native surface.
+- Inspect the available project before reporting a fact as **Unverified — discovery required**. Name the evidence or access still needed.
 - Do not create a second `RegisterMod` object inside a behavior module.
 - Treat Isaac's official API and existing project code as the default. Do not introduce or call a third-party library until the project context identifies it as required or optional.
 - Do not treat project discovery as authorization to change design decisions.
 - Do not select a project-specific profile merely because its files have a
   similar shape.
 
-## Final Review
+## Completion Checks
 
-Before passing context onward, report what was observed, what remains unknown,
+Before passing context onward, distinguish what was observed, what remains unknown,
 and which later skills may safely rely on the contract.

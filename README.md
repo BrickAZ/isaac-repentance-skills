@@ -65,6 +65,9 @@ Track each feature's introduction, required fixes and actual build separately.
 See [the 1.3.0 character-switching update notes](docs/character-switching-1.3.0.md).
 The previous [1.2.0 REPENTOGON notes](docs/repentogon-1.2.0.md) remain available.
 
+
+See [the 1.3.1 workflow update](docs/workflow-contracts-1.3.1.md) for persistent library usage, adjacent callback bindings, and streamlined decisions/reporting. Source packages remain in `skills/`; retired copies are kept outside the plugin in [`deprecated/`](deprecated/README.md).
+
 ## Installation
 
 The installation method directly verified by this repository is to install the
@@ -83,7 +86,7 @@ Windows PowerShell:
 ```powershell
 git clone https://github.com/BrickAZ/isaac-repentance-skills.git
 cd isaac-repentance-skills
-$target = Join-Path $HOME ".codex\skills"
+$target = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force $target | Out-Null
 Copy-Item -Recurse -Force ".\skills\isaac-*" $target
 ```
@@ -93,8 +96,8 @@ macOS or Linux:
 ```bash
 git clone https://github.com/BrickAZ/isaac-repentance-skills.git
 cd isaac-repentance-skills
-mkdir -p ~/.codex/skills
-cp -R skills/isaac-* ~/.codex/skills/
+mkdir -p ~/.agents/skills
+cp -R skills/isaac-* ~/.agents/skills/
 ```
 
 If matching skill directories already exist, these commands update their files.
@@ -107,7 +110,7 @@ You can instead copy the required directories from `skills/` into the target
 mod's project-local skill directory:
 
 ```text
-<mod-root>/.codex/skills/
+<mod-root>/.agents/skills/
 ```
 
 This limits the installation to that project and is useful for isolated testing.
@@ -348,6 +351,7 @@ result must remain explicitly unverified rather than being filled in by inferenc
 ```text
 .codex-plugin/plugin.json  Codex plugin manifest
 skills/                    55 general Isaac skills
+deprecated/                Retired copies; never installed or loaded
 docs/                      Eval schema, evidence matrix and release notes
 tests/                     Repository audit and installation-parity checks
 AGENTS.md                  AI maintenance boundaries for this repository

@@ -5,21 +5,9 @@ description: Design, implement, review, or write handoff prompts for a Binding o
 
 # Isaac Room Networks
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill when a feature owns a graph of two or more rooms. It coordinates the area; it does not replace room registration, door primitives, or game-level dimension ownership.
 
@@ -72,7 +60,7 @@ Before implementation, define:
 - Do not create or switch a game-level Dimension here. Hand that work to isaac-dimensions.
 - A network saved across reload must use plain stable identities, never live Room, Door, Entity, or descriptor userdata.
 
-## Required Output
+## Contract Reference
 
 `markdown
 ## Room Network Contract
@@ -92,12 +80,6 @@ Before implementation, define:
 - Required static, scripted, and in-game checks:
 `
 
-## Final Review
+## Completion Checks
 
-Report the discovered node/edge facts, dimension context, entry and return route, no-candidate outcome, partial-network behavior, state cleanup, and separate normal-floor in-game proof. Do not call a debug-room reproduction topology verification.
-
-
-When any active `TBD` remains, the **last section** of the response must be
-`**User decisions required**`. Repeat every unresolved network, dimension,
-entry, return, fallback, and cleanup decision there; do not end on the
-verification matrix.
+Review the discovered node/edge facts, dimension context, entry and return route, no-candidate outcome, partial-network behavior, state cleanup, and separate normal-floor in-game proof. Do not call a debug-room reproduction topology verification.

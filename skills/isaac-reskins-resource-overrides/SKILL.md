@@ -5,21 +5,9 @@ description: Design, implement, review, or debug Binding of Isaac Repentance res
 
 # Isaac Reskins And Resource Overrides
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 ## Boundary
 
@@ -47,7 +35,7 @@ Discover every immediate resource root matching the project's conventions, inclu
 
 Also name the requested native surface. An in-run player body, costume layer, character-select portrait, co-op portrait, death art, HUD surface, and global XML table are separate contracts.
 
-For a vanilla replacement, discover the target from the actual Repentance resource tree for the supported game version. A tutorial, another mod, or memory can suggest where to look, but cannot establish the final path, filename, extension, dimensions, or atlas layout. If the native source or its consumer cannot be inspected, keep those facts visible as **`TBD — user decision required`** and stop before exporting a guessed override.
+For a vanilla replacement, discover the target from the actual Repentance resource tree for the supported game version. A tutorial, another mod, or memory can suggest where to look, but cannot establish the final path, filename, extension, dimensions, or atlas layout. If the native source or its consumer cannot be inspected, keep those facts visible as **Unverified — discovery required** and stop before exporting a guessed override.
 
 ## Route Selection
 
@@ -98,7 +86,7 @@ Rules:
 Use this sequence when the requested behavior is a global replacement of an existing vanilla resource:
 
 1. Confirm that global replacement is intended. If the artwork should affect only one player, item instance, room, or condition, choose a narrower runtime or registered route.
-2. Locate the original Repentance resource for the supported game version and record its exact root, relative directory, filename, case, and extension. Keep unavailable facts as **`TBD — user decision required`**; do not fabricate a plausible path.
+2. Locate the original Repentance resource for the supported game version and record its exact root, relative directory, filename, case, and extension. Keep unavailable facts as **Unverified — discovery required**; do not fabricate a plausible path.
 3. Discover the file's consumer. Decide whether it is a standalone image, one cell in a spritesheet, an ANM2-bound sheet, or a broad XML table.
 4. Copy the native technical contract into the work plan. Preserve canvas size, format, alpha expectations, pixel density, cell rectangles, indices, and frame/layer order; change only the requested visual content.
 5. Keep the implementation resource-only unless the requirement itself needs runtime state. Do not add Lua merely because code-based mods are more familiar.
@@ -155,7 +143,7 @@ In-game checks:
 
 Report static proof and in-game proof separately. A valid XML file does not prove the intended override won at runtime.
 
-## Required Output
+## Contract Reference
 
 Provide:
 

@@ -5,21 +5,9 @@ description: "Support the active-item shell for Binding of Isaac Repentance mods
 
 # Isaac Active Item Mechanics
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill when an active item needs more than a simple `MC_USE_ITEM` shell. It is intentionally a shell skill: it keeps charge, slot, input, and UI work correct, while `isaac-mechanic-contracts` decides what the mechanic means.
 
@@ -44,9 +32,14 @@ Do not treat the active item callback as the whole mechanic. `MC_USE_ITEM` decid
 Classify the design into one or more routes:
 
 - **Use boundary and charge policy**: conditional use, failed use, zero-charge active, charge refund, or slot-specific charge. Read `references/use-callback-charge.md`.
+- **Parked or transferred active inventory**: an inactive body temporarily loses
+  active items or keeps simulated charge. Read
+  `references/parked-active-inventory.md` for slot coverage, charge round trips,
+  event settlement and snapshot authority. Do not introduce inventory removal
+  merely because a character has a second body.
 - **Held input or option selection**: long press, two-button combo, directional input, menu selection, or keyboard/controller interception. Read `references/input-selection.md`.
 - **Temporary UI or render feedback**: charge meter, choice panel, screen overlay, text prompt, highlight, or custom render while the item is active. Read `references/ui-render-active.md`.
-- **Multi-stage continuation**: armed/waiting/selection/success/failure/cancelled phases, delayed settlement, or a use that remains active across callbacks. Define the transition table below and use `isaac-state-lifecycle` for storage and cleanup.
+- **Continuation after use**: identify the owner, timing, exit and cleanup. For branching or multi-stage behavior, use the continuation contract below and `isaac-state-lifecycle`; a simple timed effect can use a short lifecycle note.
 - **Room/floor/run state**: once per room, once per floor, reset on new room, reset on new level, persistent unlock/knowledge state, or rollback. Read `references/room-floor-state.md` and use `isaac-state-lifecycle` for ownership, keying, reset, or SaveData details.
 - **Area or Dimension entry**: an active item opens a multi-room owned area or crosses a game-level Dimension. Use `isaac-room-networks` or `isaac-dimensions`; define capability preflight, visible failed-use UX, and the user-approved no-capability policy before `MC_USE_ITEM` decides charge consumption.
 - **Card/pill/pocket interaction**: active item triggers a card/pill-like effect, reads pocket slots, consumes pocket items, or reacts to `MC_USE_CARD` / `MC_USE_PILL`. Read `references/card-pill-active.md` and use `isaac-cards-pockets` for custom card/rune/pill registration, generation, or blank-card issues.
@@ -73,7 +66,9 @@ If the active item also changes stats, intercepts damage, spawns registered enti
 
 ## Continuation State Machine Contract
 
-For an active item that continues after `MC_USE_ITEM`, write a transition table before code. Semantic names may differ, but every non-terminal phase must name:
+For a simple timed effect, a short note covering its owner/slot, start, clock, repeat-use policy, charge boundary, end and cleanup is sufficient. Preserve the existing approved lifecycle when fixing it.
+
+For branching phases, selection/cancellation or delayed settlement, make transitions explicit before implementing the affected behavior. Use a transition table when it clarifies the mechanism; an equally clear flow description is acceptable. For each applicable non-terminal phase, resolve:
 
 - owner player and active slot;
 - entry trigger and allowed source phase;
@@ -89,7 +84,12 @@ Cover interruption by item loss or slot replacement, owner death/removal, room/l
 
 When the current mod has no matching active item, use the route references in
 this skill: define the use/charge boundary first, then input/UI, then state.
-Do not fetch or copy a third-party mod merely to obtain a pattern.
+Reading or comparing third-party source is allowed when the user requests it
+or it resolves a concrete implementation question. Prefer available source and
+record which behavior belongs to a custom adapter rather than the native API.
+Reading a reference does not authorize importing its framework or dependencies.
+Before adapting code, verify its loading, ownership, callback and return
+contracts against this project; preserve the approved dependency policy.
 
 ## Handoff Prompt Template
 
@@ -103,7 +103,7 @@ When writing a prompt for another Codex agent, include:
 - Use trigger:
 - Failed-use charge policy:
 - Continuing callbacks after use:
-- Continuation phases and transition table:
+- Continuation lifecycle; phase table or flow only when useful:
 - Timer unit / clock / pause behavior:
 - Input route:
 - Input owner and press/hold/release semantics:
@@ -116,9 +116,9 @@ When writing a prompt for another Codex agent, include:
 - Required tests:
 ```
 
-## Final Review
+## Completion Checks
 
-Before saying the active mechanic is complete, report:
+Review the following where relevant to the change:
 
 - Which active routes were used.
 - The exact charge-consumption rule.

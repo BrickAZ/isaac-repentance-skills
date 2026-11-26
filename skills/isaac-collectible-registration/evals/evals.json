@@ -36,7 +36,7 @@
     {
       "id": "generate-colored-collectible-gfx",
       "prompt": "用户没有给新道具的彩色图，但要求 AI 直接生成并接入。",
-      "expected_output": "应建议并生成 32x32 colored collectible PNG，走发现的 gfxroot + gfx；若用户后来提供不同规格或项目已有路线，保留并验证该选择。",
+      "expected_output": "只在用户要求生成时生成。尺寸以明确规格和项目现有合同为准；缺少两者时以 32×32 透明 PNG 作普通底座图建议，走实际 gfxroot + gfx 并分别报告文件与游戏验证。",
       "files": [
         "skills/isaac-anm2-visuals/references/official-native-ui-baselines.md"
       ]
@@ -44,7 +44,7 @@
     {
       "id": "death-portrait-registration-requires-stable-local-id",
       "prompt": "陌生模组的自定义道具彩色 gfx 正常，但要补 ESC My Stuff 草图。items.xml 条目没有 id 属性，代码 Agent 只打算给 deathanm2 追加 30 帧。请审查注册要求。",
-      "expected_output": "应区分普通 colored gfx 与 native death portrait：对于 ESC/My Stuff/collection/Last Will 原生草图，目标 active/passive/familiar 条目必须先有显式、唯一、稳定的本地 id，或存在已声明的自定义 loader。没有时 death portrait 映射应 blocked/TBD；不能用条目顺序或运行时 ItemConfig ID。",
+      "expected_output": "区分普通 colored gfx 和原生 deathanm2。原生映射使用目标条目的稳定 XML-local id 及已发现的 loader 约定；缺失 ID 时按仓库已批准迁移处理，需新决定时单列。不得用 XML 顺序或运行时 ItemConfig ID。",
       "files": [
         "skills/isaac-collectible-registration/SKILL.md",
         "skills/isaac-anm2-visuals/references/collectible-death-portraits.md"
@@ -53,7 +53,7 @@
     {
       "id": "colored-gfx-does-not-force-death-portrait-id",
       "prompt": "用户只想给一个普通 collectible 补 32x32 的 gfxroot + gfx 彩色图，没有要求 ESC、My Stuff、收藏页或 Last Will。代码 Agent 要强制给所有 items.xml 条目新增本地 id。这样对吗？",
-      "expected_output": "应要求该 collectible 注册条目拥有显式、唯一、稳定的本地 id：本 skill 的统一注册规则适用于普通 colored gfx 与 native death portrait。普通 gfx 不因此需要 deathanm2，但不能省略本地 id；已有无 id 项目必须走用户确认的 append-only 迁移。",
+      "expected_output": "只修请求中的现有 gfx 路径和 PNG，沿用该项目当前登记方式，不要求为其他条目加 ID，也不引入 deathanm2。新增登记或所请求的原生草图依赖本地 ID 时，再应用相应稳定 ID 合同。",
       "files": [
         "skills/isaac-collectible-registration/SKILL.md"
       ]

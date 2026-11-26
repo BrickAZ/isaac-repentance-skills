@@ -2,6 +2,24 @@
   "skill_name": "isaac-character-switching",
   "evals": [
     {
+      "id": "custom-pair-type-change-needs-owned-reconstruction",
+      "prompt": "模组自己生成了一个副角色，并没有原生GetOtherTwin关系。实际ChangePlayerType前只记住旧child userdata，之后直接Remove旧child，并从快照复制物品。两个独立玩家都有副角色。请审查。",
+      "expected_output": "不把模组配对等同原生双子；先发现归属与类型变更后子体存活/角色策略，捕获plain recovery，变更后重新取当前wrapper并唯一核实精确owned child。不能按旧userdata或共享控制器删除，不能复制无授权物品或影响其他配对；失败保留恢复证据。",
+      "files": [
+        "skills/isaac-character-switching/SKILL.md",
+        "skills/isaac-character-switching/references/player-topology.md"
+      ]
+    },
+    {
+      "id": "extra-body-without-identity-switch-stays-character-owned",
+      "prompt": "用户只要求创建一个同控制器的可操纵副角色，不改变任何现有玩家PlayerType。Agent打算套角色切换的血量投影协议，并默认禁用创世纪。请路由。",
+      "expected_output": "主路由到players-characters自定义body topology，按需state-lifecycle与active-item-mechanics；没有实际身份变更不强套角色迁移或健康转换，也不默认拉黑创世纪。若后来出现实际type change再使用switching protocol。",
+      "files": [
+        "skills/isaac-character-switching/SKILL.md",
+        "skills/isaac-players-characters/references/custom-partner-topology.md"
+      ]
+    },
+    {
       "id": "health-capability-projection",
       "prompt": "一个临时身份道具每个房间调用 ChangePlayerType。当前实现先清空全部生命，再把原角色相同类型的心写回；纯红心角色变蓝婴、Lost 变 Keeper 时可能成为零血。兑换比例尚未决定。请给出实现前契约。",
       "expected_output": "Selects isaac-character-switching as primary, requires source health ledger plus target capability discovery, keeps exchange ratio/minimum-survival/overflow as user decisions, preflights before mutation, forbids clear-and-blind-copy, and requires read-back plus in-game death verification.",

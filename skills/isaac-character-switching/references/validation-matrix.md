@@ -56,6 +56,13 @@ Static and isolated checks cannot prove:
 - other-mod callback interaction;
 - continue/reload reconstruction in the engine.
 
+For a custom pair, also test both active-body states through each supported
+exit/continue and Genesis path. Record current body roles, live pair identity,
+controller ownership, native HUD assignment and parked/live inventory authority
+before and after. Include another independent co-op player and verify its input
+and inventory remain unchanged. Do not assume a native pair test covers a
+mod-created child or that a single forced pre-use switch proves reconstruction.
+
 Run representative switches in game with at least two independent co-op players
 when co-op is supported. Record source type, target type, actual holder, health
 before/after, live player topology, inventory ownership, log diagnostics, and the

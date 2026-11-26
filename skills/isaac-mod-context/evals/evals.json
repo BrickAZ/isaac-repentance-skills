@@ -5,13 +5,18 @@
       "id": "discover-wrapper-export-and-instance",
       "prompt": "陌生 Mod 有包装 include 的 Load 函数和 cache，实现尚未提供。片段为 local mod=OrchidMod 与 return function(LANG)。Agent 认定返回值是新 Mod，并要用户决定 scripts 路径。请审查。",
       "expected_output": "不把别名当注册或工厂当实例；追踪 wrapper/调用者/路径解析/cache键与返回值/执行副作用/所有者和失效，缺证据是技术发现缺口，不要求用户决定技术路径或发明 scripts 根。",
-      "files": ["skills/isaac-mod-context/SKILL.md", "skills/isaac-mod-context/references/project-discovery.md"]
+      "files": [
+        "skills/isaac-mod-context/SKILL.md",
+        "skills/isaac-mod-context/references/project-discovery.md"
+      ]
     },
     {
       "id": "provider-readiness-separate-from-api-presence",
       "prompt": "可选 EID 的兼容模块先加载，但道具 registry 还没创建；项目只给出 items.items 路径。Agent 认为这是假重复目录并准备先注册第二个 Mod 解决。",
       "expected_output": "发现实际路径和原 Mod 所有者，保留合法目录；分别证明 EID能力可用和玩法provider就绪，沿发现的加载顺序/延迟查询处理，不创建第二个 Mod，不让可选集成阻断玩法。",
-      "files": ["skills/isaac-mod-context/references/project-discovery.md"]
+      "files": [
+        "skills/isaac-mod-context/references/project-discovery.md"
+      ]
     },
     {
       "id": 1,
@@ -40,7 +45,7 @@
     {
       "id": "native-surface-discovery",
       "prompt": "陌生 Isaac 模组说“道具底座正常，但 ESC 草图空白”。没有文件树。只输出项目发现合同。",
-      "expected_output": "分别列出彩色 collectible 链与 ESC death portrait 链；不从一个正常面推断另一个；路径和注册字段保持 TBD。",
+      "expected_output": "分别列出彩色 collectible 链与 ESC death portrait 链；不从一个正常面推断另一个。无法确认的路径或登记字段属于待查证据，写清缺口。",
       "files": [
         "skills/isaac-mod-context/SKILL.md"
       ]
@@ -48,7 +53,7 @@
     {
       "id": "active-tbd-disclosure",
       "prompt": "陌生 Isaac mod 要新增一个主动道具，但用户没有说明道具名、机制、充能、池子、品质或资源。只输出项目发现与下一步。",
-      "expected_output": "Discovers only project facts, labels every decision that affects the next step as TBD — user decision required, does not choose values or assets, and ends with a concise User decisions required list.",
+      "expected_output": "Discovers project facts and identifies only relevant unresolved user-owned design choices. Does not invent values or assets. Communicates the missing decisions concisely without a mandatory final heading or duplicate list, and continues independent discovery.",
       "files": [
         "skills/isaac-mod-context/SKILL.md"
       ]
@@ -68,6 +73,15 @@
       "prompt": "一个陌生模组同时有 resources/ 与 resources-dlc3/，相同相对路径各有一份素材。只做发现，不判断谁是重复垃圾。",
       "expected_output": "应把每个资源根、相同相对路径、版本/加载条件和实际目标版本列为发现项；不能默认只扫描 resources，也不能在没有项目或游戏版本证据时把 resources-dlc3 删除或称为重复文件。",
       "id": "multiple-resource-roots"
+    },
+    {
+      "id": "approved-contract-not-reopened-by-new-skill",
+      "prompt": "对话和已批准设计已确定：道具使用后生效90次玩家更新，不跨局保存，失败不扣充能；用户现在只说“修复退出房间后的残留状态”。状态与主动 Skill 都被选中。",
+      "expected_output": "复用已批准时长、保存和充能政策，只调查退出清理缺陷；不因为新消息没重述参数而要求重新确认，不重复输出两套合同表；仍核对玩家归属、计时、清理及证据范围。",
+      "files": [
+        "skills/isaac-mod-context/references/tbd-disclosure.md",
+        "skills/isaac-state-lifecycle/SKILL.md"
+      ]
     }
   ]
 }

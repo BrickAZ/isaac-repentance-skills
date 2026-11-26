@@ -2,6 +2,40 @@
   "skill_name": "isaac-state-lifecycle",
   "evals": [
     {
+      "id": "deferred-clock-is-explicit-and-deadline-crossing-safe",
+      "prompt": "延时helper每次渲染将delay减1，仅等于0才执行。接口宣称delay=60就是1秒，支持0和小数，暂停语义未定义。请审查，不替用户确定时钟策略。",
+      "expected_output": "区分render机会、logic tick、game time与wall time，不无证据按60换秒。按选定单位校验有限非负数及整数/小数政策，定义零值、第一次检查与overshoot；指出decrement后仅==0可使零/小数任务悬挂，明确暂停/转场等合同或待定。",
+      "files": [
+        "skills/isaac-state-lifecycle/SKILL.md",
+        "skills/isaac-state-lifecycle/references/deferred-task-lifetime.md"
+      ]
+    },
+    {
+      "id": "deferred-captured-context-needs-invalidation",
+      "prompt": "延迟任务捕获player、room和旧模块实例，等待期间换房并替换模块。Destroy只清表，不取消已注册wrapper，旧任务还能向新UI写。请设计生命周期检查。",
+      "expected_output": "按实际任务owner/scope定义取消、expiry和generation，执行前重新解析并验证当前对象；pending取消与Destroy幂等，旧pump失效且只解绑本实例。释放closure但不承诺中断已运行函数或回滚。不得将任务userdata/closure存JSON；跨房延续策略不擅自决定。",
+      "files": [
+        "skills/isaac-state-lifecycle/references/deferred-task-lifetime.md"
+      ]
+    },
+    {
+      "id": "paired-continue-needs-reattachment-not-json-token",
+      "prompt": "双角色把当前玩家数组下标作为 TwinIndex 存到 JSON，续关后按它找到副角色并改控制器。另一个方案只在 JSON 新建 UUID，但实体没有保存或恢复这个值。两对玩家可能重排。请写恢复合同。",
+      "expected_output": "数组下标和只写在 JSON 的 UUID 都不能单独证明恢复身份；先发现字段/helper真实语义和可验证的实体重附着路径。玩家就绪后唯一匹配，歧义时停止该对破坏性工作；区分未就绪与缺失，重复恢复幂等，保护独立玩家，不发明默认稳定 seed。",
+      "files": [
+        "skills/isaac-state-lifecycle/SKILL.md",
+        "skills/isaac-state-lifecycle/references/paired-player-reconstruction.md"
+      ]
+    },
+    {
+      "id": "paired-exit-and-genesis-do-not-replay-old-inventory",
+      "prompt": "退出前强制切回主角色，续关时重新绑定副角色。创世纪后仍保留使用前的 SavedActive，每次进房重新应用。开发者说已经支持所有生命周期。还缺哪些检查？",
+      "expected_output": "检查选定版本的退出/save和创世纪回调顺序、两种身体状态、重入与就绪边界；旧暂存记录不能复活已被重建流程移除的物品。普通退出成功不代表所有生命周期；不擅自拉黑创世纪、不决定缺失身体重建玩法。",
+      "files": [
+        "skills/isaac-state-lifecycle/references/paired-player-reconstruction.md"
+      ]
+    },
+    {
       "id": "cached-instance-is-not-saved-gameplay",
       "prompt": "require 模块缓存 Mod、房间 userdata、函数和 registered；团队想把整张模块表写进 SaveData 防止 reload 丢失。请设计状态边界。",
       "expected_output": "分开加载缓存、运行实例、预测缓存、外部注册和已批准存档状态；不序列化模块/函数/userdata，不因缓存便利新增持久化，当前对象就绪后从批准的普通数据重建并重新绑定消费者。",

@@ -1,25 +1,13 @@
 ---
 name: isaac-validators
-description: Run or extend static validators for Binding of Isaac Repentance mods. Use this whenever the user asks to verify, check, validate, sanity-check, catch broken XML, duplicate ids, missing assets, missing translations, blank cards, blank/meaningless custom entities, broken anm2/png paths, skill package consistency, or whether a coding agent's Isaac mod changes are safe before in-game testing. Supports a generic mod-root runner. 中文触发：检查、静态检查、验证、XML 报错、重复 id、路径丢失、贴图缺失、翻译缺失、空白卡、空白实体、无效实体、anm2 路径、交付前检查。
+description: "Use when Isaac mod changes need static XML, ID, Lua registration, localization, PNG or ANM2 path checks, or when a project's validator reports broken content. 中文触发：静态校验、XML 报错、重复 ID、贴图路径、翻译缺失、空白卡牌或实体。"
 ---
 
 # Isaac Validators
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill after Isaac mod edits, before claiming work is done, and whenever the user reports broken loading, blank cards, missing icons, missing text, or assets that do not show.
 
@@ -27,21 +15,28 @@ The goal is to catch static mistakes early. This does not replace in-game testin
 
 ## First Move
 
-Before reviewing by eye, run the generic bundled validator from the target mod
-root. Replace `<skill-directory>` with the installed skill folder:
+Use `isaac-mod-context` to identify the actual mod root, its own verification
+entry point, and the compatible shell. Use the project's documented check
+when it has one. Discover any project-specific validation profile from the
+target project's own instructions; this public suite does not require a
+particular mod checkout or a private profile. Record a missing or blocked runner explicitly; don't
+substitute an installed copy or override execution policy to report a pass.
+
+If the project has no static check, run the bundled generic validator from
+the discovered mod root. Replace `./path/to/isaac-validators` with this
+skill's actual directory:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File <skill-directory>/scripts/validate-isaac-mod.ps1 -Root . -ModObjectName <mod-object-name>
-
-For a custom colored collectible PNG review, add -CheckPngTransparency. It warns about a missing alpha channel, outer matte, or large dense low-luminance region; it does not replace subject-mask, three-background, per-frame, or in-game verification.
+pwsh -NoProfile -File "./path/to/isaac-validators/scripts/validate-isaac-mod.ps1" -Root .
 ```
 
-When the project is unfamiliar, use `isaac-mod-context` first to discover the
-root, mod object name, module directories, and language files rather than
-guessing command arguments.
+Supply `-ModObjectName` and `-LuaDirectories` only when discovery calls for
+them. Add `-CheckPngTransparency` when reviewing a colored collectible PNG
+with this bundled runner. Its warnings flag alpha, matte and low-luminance
+patterns for review. Project versions may support different parameters.
 
-If the task is only a handoff prompt, include the applicable command in the
-required verification section.
+For a handoff prompt, include the discovered command and the evidence it can
+produce.
 
 ## Validation Profiles
 
@@ -64,8 +59,8 @@ The first version checks:
 - Duplicate `id` and `name` identities inside the same XML file, qualified by discovered discriminator attributes such as `type`, `variant`, `subtype`, and `skinColor` so valid native variants are not collapsed.
 - Obvious missing asset paths referenced from XML values ending in `.anm2`, `.png`, `.wav`, `.ogg`, `.mp3`, `.fs`, or `.fsh`.
 - When the optional `-CheckPngTransparency` profile is requested, custom collectible `gfx` PNGs are decoded to warn about a missing alpha channel, a uniform opaque corner matte, or a large dense low-luminance rectangle including an inset plate. This is a warning, because intentionally full-frame art must remain a user decision and a generic validator cannot infer the intended subject mask.
-- `docs/skills/*/SKILL.md` exists.
-- `docs/skills/*/evals/evals.json` parses when present.
+- Validate the selected authoritative skill root discovered for the project; do not assume a `docs/skills` mirror is current.
+- Each selected package has `SKILL.md`; its `evals/evals.json` parses when present.
 - Skills are self-contained: no third-party mod names or absolute local paths appear in their Markdown/JSON instructions.
 - Direct callback registrations across Lua modules point at existing handlers and are not duplicated with the same callback/handler/filter tuple when the source uses the supported direct form.
 
@@ -114,9 +109,9 @@ Extend this skill or its script when a mistake repeats:
 - A custom entity, card, or pickup can spawn with no meaningful content because its registration or asset chain is incomplete.
 - A generated colored collectible PNG is flattened onto black and renders as an opaque square on its pedestal.
 
-## Final Review
+## Completion Checks
 
-Before saying validation is complete, report:
+Review the following where relevant to the change:
 
 - Validator command run.
 - Pass/fail summary.

@@ -5,7 +5,7 @@ Use module boundaries to reduce confusion, not to decorate the codebase.
 ## Good Boundaries
 
 - One content type per module family: items, trinkets, cards, entities, challenges.
-- Shared helpers only when at least two real call sites need them.
+- Extract repeated stable logic when sharing improves its ownership or correctness. Two real call sites are useful evidence, not a minimum: a clear persistence boundary, external-API adapter, or user-approved infrastructure may justify a module with one current consumer. State its responsibility and avoid speculative generalization.
 - Content registration separate from behavior when the file grows hard to scan.
 - Test files named after behavior or content.
 

@@ -63,13 +63,13 @@ If removing one decoration leaves an `original-full-skin` as only a vanilla reco
 Measure a PNG surface:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File <skill-directory>/scripts/inspect-png-surface.ps1 -Path <png> -Json
+pwsh -NoProfile -File "./path/to/isaac-character-art-surfaces/scripts/inspect-png-surface.ps1" -Path "./path/to/surface.png" -Json
 ```
 
 Validate changed pixels against the chosen mode, approved mask, and ANM2 crop manifest:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File <skill-directory>/scripts/validate-owned-crops.ps1 -Mode original-full-skin -Source <source.png> -Output <output.png> -Manifest <manifest.json> -ApprovedMask <mask.png> -Json
+pwsh -NoProfile -File "./path/to/isaac-character-art-surfaces/scripts/validate-owned-crops.ps1" -Mode original-full-skin -Source "./source.png" -Output "./output.png" -Manifest "./manifest.json" -ApprovedMask "./mask.png" -Json
 ```
 
 These tools prove measurable file contracts only. They do not prove identity, proportion, beauty, pivot motion, consumer loading, or in-game rendering.

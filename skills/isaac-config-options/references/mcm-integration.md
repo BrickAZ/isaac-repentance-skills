@@ -29,7 +29,7 @@ For a boolean setting, use the documented fields that apply:
 Do not invent `Name`, `DisplayNameZhCn`, or another field merely because a test
 stub accepts it. The README does not establish a per-locale title API. Put
 verified bilingual help text in a supported surface such as `Info`; treat an
-actual localized title as `TBD` until the installed MCM version proves it.
+actual localized title as **Unverified — discovery required** until the installed MCM version proves it.
 
 ## Safe Optional Load Order
 

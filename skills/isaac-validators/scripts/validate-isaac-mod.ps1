@@ -480,7 +480,7 @@ function Test-SkillPackage([string]$path) {
     foreach ($file in Get-ChildItem -LiteralPath $path -Recurse -File) {
         if ($file.Extension -notin @('.md', '.json')) { continue }
         $source = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName
-        if ($source -match '(?i)(?:[A-Za-z]:[\\/]|file://)') {
+        if ($source -match '(?i)(?:(?<![A-Za-z0-9])[A-Za-z]:[\\/]|file://)') {
             Add-Failure "Skill contains an absolute local path: $($file.FullName)" "SKILL_PACKAGE"
         }
         if ($file.Name -eq 'evals.json') {

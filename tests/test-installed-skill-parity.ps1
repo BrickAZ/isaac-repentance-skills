@@ -1,6 +1,6 @@
 param(
     [string]$SourceSkillRoot = (Join-Path (Split-Path -Parent $PSScriptRoot) "skills"),
-    [string]$InstalledSkillRoot = (Join-Path $HOME ".codex\skills")
+    [string]$InstalledSkillRoot = (Join-Path $HOME ".agents\skills")
 )
 
 $ErrorActionPreference = "Stop"

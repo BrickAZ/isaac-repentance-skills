@@ -28,7 +28,7 @@
     {
       "id": "router-tbd-disclosure",
       "prompt": "用户要做“一个能进入奖励房的主动道具”，但没有说明房间入口、失败时效果、是否允许第三方库或任何项目事实。只输出 skill 路由。",
-      "expected_output": "Routes active-item mechanics, mechanic contracts, rooms/stages, context, and testing without inventing a room API; labels unresolved route/fallback/dependency choices as TBD — user decision required and ends with the full User decisions required list.",
+      "expected_output": "Routes active-item mechanics, mechanic contracts, rooms/stages, context, and testing without inventing a room API. Identifies only genuine unresolved user-owned route/fallback/dependency choices after checking existing authority. Respects this route-only request without imposing a fixed response order or repeated final decision list.",
       "files": [
         "skills/isaac-repentance-router/SKILL.md"
       ]
@@ -48,6 +48,15 @@
         "skills/isaac-repentance-router/SKILL.md"
       ],
       "id": "status-shop-grid-wisp-form-routing"
+    },
+    {
+      "id": "route-continues-approved-fix",
+      "prompt": "用户已经批准只修现有被动道具漏注册的回调，玩法、品质、池和存档不变；相关实现与测试都在当前 checkout。请使用路由 Skill 完成这个修复。",
+      "expected_output": "选定 callback 主技能并继续定位、修改、验证；不在路由结果后停止或再问是否开始，不重开已有设计决定；按受影响范围复用现有测试，不编造项目事实。",
+      "files": [
+        "skills/isaac-repentance-router/SKILL.md",
+        "skills/isaac-mod-context/references/tbd-disclosure.md"
+      ]
     }
   ]
 }

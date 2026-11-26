@@ -1,25 +1,13 @@
 ---
 name: isaac-players-characters
-description: Design, implement, review, or write handoff prompts for custom player characters and tainted variants in Binding of Isaac Repentance mods. Use this when a task mentions players.xml, player type, tainted character, birthright, starting inventory, character select, player costume, character-specific HUD, co-op player state, death/revive, or player-type checks. 中文触发：自定义角色、里角色、角色选择、players.xml、出生道具、出生卡、Birthright、角色服装、多人角色、角色 HUD、复活。
+description: Design, implement, review, or write handoff prompts for custom player characters and tainted variants in Binding of Isaac Repentance mods. Use this when a task mentions players.xml, player type, custom paired bodies or controllable clones, birthright, starting inventory, character select, player costume, character-specific HUD, co-op player state, death/revive, or player-type checks. 中文触发：自定义角色、里角色、双角色、自定义双子、可控分身、角色选择、players.xml、出生道具、出生卡、Birthright、角色服装、多人角色、角色 HUD、复活。
 ---
 
 # Isaac Players And Characters
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill for a playable character system, not for a one-off item effect
 that happens to inspect a player.
@@ -63,6 +51,12 @@ Use this only when the task explicitly requests a custom heart HUD surface. Read
 
 - **Existing vanilla character reskin**: when the request changes an existing character without adding a separately selectable identity, do not register a new player type. Route loading, exact-path overrides, runtime actor replacement, and Null Costume compatibility to `isaac-reskins-resource-overrides`.
 - **Registration**: player type, `players.xml`, and character identity.
+- **Custom paired bodies or controllable clones**: read
+  `references/custom-partner-topology.md` for creation, ownership, input and
+  native HUD checks. A mod-created extra player is not automatically a native
+  twin, an independent co-op participant, or a familiar. Use
+  `isaac-state-lifecycle` for reconstruction and `isaac-active-item-mechanics`
+  only when inventory is actually parked or transferred.
 - **In-run identity switching**: when gameplay changes or restores a live
   player's actual `PlayerType`, use `isaac-character-switching` as primary for
   migration order, health capabilities, native partners, ownership and failure
@@ -121,6 +115,7 @@ Use this only when the task explicitly requests a custom heart HUD surface. Read
 - Base-stat source and cache-refresh route:
 - Character mechanic and sibling skills:
 - Per-player state owner and reset points:
+- Custom body creation, pair ownership, controller and HUD contract, if present:
 - Costume/visual route:
 - Native character surface matrix:
 - Birthright and user-locked decisions:
@@ -129,8 +124,8 @@ Use this only when the task explicitly requests a custom heart HUD surface. Read
 - Required static and in-game checks:
 ```
 
-## Final Review
+## Completion Checks
 
-Report the actual player ids, grant boundary, co-op behavior, reset/death
+Review the actual player ids, grant boundary, co-op behavior, reset/death
 behavior, visual carrier, requested native character surfaces, and in-game
 checks for new run, continue, and two players when supported.

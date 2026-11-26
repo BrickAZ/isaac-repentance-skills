@@ -10,6 +10,8 @@ Do not collapse these roles into one list position:
 - independent co-op player;
 - normalized main player for the switch;
 - native partner/twin/subplayer belonging to that main player;
+- mod-created paired body with its own proven owner mapping, not automatically
+  a native twin or independent co-op participant;
 - transient wrapper or stale pre-switch userdata;
 - unrelated player created by another mechanic or mod.
 
@@ -61,3 +63,21 @@ mechanic ended.
 
 Once a live restored partner exists, it becomes authoritative. Do not repeatedly
 reapply the parked snapshot after the partner spends resources or takes damage.
+
+## Custom Pairs At Identity Boundaries
+
+For custom extra bodies, read
+`../../isaac-players-characters/references/custom-partner-topology.md` rather
+than assuming native twin accessors describe the pair. Before an actual type
+change, state whether that owned child survives, changes role or must be
+reconstructed. This skill does not decide that gameplay policy.
+
+An exit-time normalization or Genesis pre-use switch is a project-specific
+protocol. Discover callback/save ordering and re-entrancy before using it; a
+successful forced switch cannot prove the engine saw the intended inventory.
+Use `../../isaac-state-lifecycle/references/paired-player-reconstruction.md`
+for reattachment and
+`../../isaac-active-item-mechanics/references/parked-active-inventory.md`
+for parked slots. Verify that a destructive inventory rebuild invalidates old
+recovery authority instead of later restoring removed items. Do not disable
+Genesis by default to conceal an unverified path.

@@ -37,5 +37,5 @@ Use this as the default recommendation, not an unconditional requirement:
 - `deathanm2` points to an ANM2-based item-sketch route. It is not a filename convention for one standalone PNG per collectible.
 - Do not assume `<item>_mystuff.png` is a native default route. It is acceptable only when the user explicitly chooses it or the project already declares a loader/mapping; otherwise discover the existing ANM2, spritesheet, and declared-`items.xml`-local-id-to-frame mapping, or a blocked/migration state.
 - Do not derive the My Stuff format from the colored collectible `gfx` image. A colored image may be 32x32 while a death-portrait spritesheet is a larger atlas; neither 32x32 nor 64x64 is a universal My Stuff requirement.
-- Read the target ANM2 and its spritesheet to obtain actual sheet dimensions, cell/frame geometry, pivot, and animation names. Keep all unknown values as `TBD`.
+- Read the target ANM2 and its spritesheet to obtain actual sheet dimensions, cell/frame geometry, pivot, and animation names. Report still-unavailable measurements as **Unverified — discovery required**.
 - Do not edit the pause-menu My Stuff panel/background asset to add a collectible sketch. It is a UI panel asset, not the per-item portrait route.

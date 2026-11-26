@@ -1,28 +1,18 @@
 ---
 name: isaac-repentance-router
-description: "Route Binding of Isaac: Repentance mod requests to the smallest correct combination of Isaac skills before implementation. Use when a request spans multiple Isaac surfaces, when an agent is unsure which Isaac skill should be primary, when planning a feature/review/debug task, or when a low-context agent needs a safe skill order. This skill only classifies and sequences work; it does not implement the feature. 中文触发：该用什么 skill、技能选择、skill 路由、开发顺序、多个 skill、以撒模组规划、先用哪个 skill。"
+description: "Use when choosing a primary Binding of Isaac modding skill for a task that spans multiple mechanics, content types, visual surfaces or verification needs. 中文触发：以撒技能路由、技能选择、多个机制、开发顺序。"
 ---
 
 # Isaac Repentance Router
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
-
-Use this skill to produce a small, ordered route. It dispatches work; it does
-not discover a project or implement a feature.
+Use this skill to select the smallest useful route. Routing is a selection
+stage within the requested work, not an approval gate or a reason to stop an
+implementation task. If the user asks only for a route, deliver that route.
+Otherwise proceed into discovery and the selected specialist in the same task.
 
 ## Boundary
 
@@ -36,8 +26,10 @@ primary only when discovery/adaptation is the user's whole request. A preflight
 is not a companion or near-match: do not repeat `isaac-mod-context` in those
 sections. For a feature, bug, or refactor, primary remains its specialist.
 
-Do not inspect code merely to route. This skill is generic: do not assume a
-layout, project profile, optional API, or third-party library.
+Use known context to route without redundant discovery. When facts needed for
+the actual task are missing, inspect the owning source through project discovery
+and then continue. Do not assume a layout, project profile, optional API, or
+third-party library from the route label alone.
 
 ## Confirmed Versus Conditional Surfaces
 
@@ -134,6 +126,11 @@ explicitly optional project without a migration request.
 
 ## Common Routes
 
+- Unknown projectile ownership: trace who fires or spawns the attack and who
+  receives damage credit. Player/familiar attacks use `isaac-projectile-combat`;
+  NPC/Boss patterns use `isaac-npc-boss-ai`. Use `isaac-entities` for a separate
+  registration or entity lifecycle problem.
+
 - Held passive that cancels damage and shows a head marker: primary
   `isaac-passive-collectibles`; companions damage-health, callback, state, HUD;
   project context is preflight; testing/validators go in verification.
@@ -177,12 +174,19 @@ explicitly optional project without a migration request.
   mechanism/entity/item/compat skills out unless discovery proves the refactor
   actually changes those surfaces.
 
-## Required Output
+## Routing And Continuation
 
-Before implementation, output a clear route plan using these fields, in this
-order: request classification; confirmed facts; project discovery and reason;
-primary skill; companions in order; conditional skills; excluded near-matches;
-locked/TBD user decisions; and verification route.
+For a small task, a short statement of the primary skill and relevant check is
+enough when explaining the route helps. For a mixed task, record the necessary
+companions, material unknowns and execution order; omit empty categories and
+irrelevant near-matches. No fixed field order or separate route-plan approval
+is required.
 
-Do not write code, fabricate project facts, invoke project profiles, or route to
-every related skill.
+For an implementation, fix, review or verification request, proceed with the
+selected skills and the discovered project commands under existing authorization.
+Do not stop after presenting the route or ask whether to continue. Stop at a
+route-only deliverable only when that is what the user requested. Preserve
+confirmed decisions, investigate technical unknowns, and ask only for a real
+unresolved user-owned choice that affects the next dependent action.
+
+Do not fabricate project facts or load every related skill.

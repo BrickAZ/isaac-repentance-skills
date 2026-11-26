@@ -1,25 +1,13 @@
 ---
 name: isaac-entities
-description: Add, fix, review, or write handoff prompts for registered Binding of Isaac Repentance entities. Use this whenever a task mentions entities2.xml, entity type/variant/subtype, custom effect entities, tears, lasers, knives, pickups, NPCs, bosses, collision, entity HP, AI, targeting, contact damage, spawn callbacks, entity:GetData(), or an anm2 visual that needs gameplay behavior. For player/familiar-owned tear, laser, knife, bomb, or projectile combat behavior, use isaac-projectile-combat as the primary skill and this skill for registration facts; for custom familiar count, ownership, follow/orbit, co-op, cache, or familiar update work, use isaac-familiars as primary. Use isaac-mod-context first in an unfamiliar project. This skill exists because entity work is not the same as a loose Sprite visual. 中文触发：实体、跟班、使魔、敌人、Boss、子弹、激光、飞刀、掉落物、碰撞、血量、AI、接触伤害、生成特效、空白实体、无效实体。
+description: "Use when Isaac entity type, variant, subtype, entities2.xml, asset linkage or general entity lifecycle is the central question. 中文触发：实体登记、实体变体、实体贴图链、自定义特效、空白实体。"
 ---
 
 # Isaac Entities
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 Use this skill for registered or behavior-owning entities.
 
@@ -88,9 +76,9 @@ For every spawn, morph, or variant lookup, also read `../isaac-validators/refere
 - Required tests/manual checks:
 ```
 
-## Final Review
+## Completion Checks
 
-Before saying entity work is complete, report:
+Review the following where relevant to the change:
 
 - The entity route and why it is not only a visual sprite.
 - The XML registration or existing entity id used.

@@ -1,6 +1,6 @@
 # Character Art Delivery Lifecycle
 
-Use this lifecycle for every generated or edited character-art surface. It separates a promising image from a native game asset and prevents static checks from being reported as visual or in-game proof.
+Use this lifecycle when generating, editing or accepting character art. Report the highest state demonstrated for the requested deliverable. A review or intermediate deliverable can end at the corresponding stage.
 
 ## States
 
@@ -33,7 +33,7 @@ An image that happens to arrive at the requested dimensions still needs source, 
 
 ## Required Audit
 
-Report this block for every requested surface:
+Use this block for a full generation or conformance handoff. For a focused edit or review, report only the affected surface, measured facts, changed pixels or paths, and the relevant verification state:
 
 ```text
 Surface / consumer:
@@ -56,4 +56,4 @@ In-game verdict:
 User approval:
 ```
 
-Use `not run`, `not produced`, or `TBD — user decision required` rather than filling missing evidence with an optimistic statement.
+Use `not run` for an unrun check, `not produced` for a missing artifact, and `Unverified — discovery required` for a missing technical fact. Use `TBD — user decision required` only for a design choice.

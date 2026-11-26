@@ -5,21 +5,9 @@ description: "Use when a Binding of Isaac: Repentance mechanic changes or restor
 
 # Isaac Character Switching
 
-## TBD Disclosure Contract
+## User Decisions and Technical Discovery
 
-A `TBD` is a genuinely unresolved user design choice. Missing paths, API
-signatures, callback owners, build identities, and tool commands are technical
-facts: discover them, or report **Unverified — discovery required** with the
-specific evidence gap. Do not turn research work into a request for user permission.
-Existing project decisions and explicit standing user preferences remain binding.
-
-- Whenever an active `TBD` affects this turn's recommendation, implementation, test plan, or completion claim, label it exactly as **`TBD — user decision required`** and state the consequence of leaving it unresolved.
-- In every response that relies on one or more active `TBD`s, end with a concise **User decisions required** list containing every still-active item. Do not hide a decision inside code, a default value, or an implementation note.
-- Give optional alternatives only as suggestions. Preserve user-owned balance, mechanics, assets, dependency policy, and persistence semantics; resolve routine technical implementation choices within the authorized scope.
-- If safe discovery or validation can continue, continue it conditionally while keeping the decision visible. If the next mutation depends on the `TBD`, stop before that mutation and ask the user.
-- Do not create artificial `TBD`s for facts already confirmed by the project or explicitly decided by the user. Once a decision is confirmed, remove it from later reminders.
-
-Read `../isaac-mod-context/references/tbd-disclosure.md` for the shared user-decision and technical-discovery policy.
+Read the [shared decision and evidence policy](../isaac-mod-context/references/tbd-disclosure.md).
 
 ## Core Principle
 
@@ -50,7 +38,9 @@ an equivalent project/API identity. Do not use it for:
    mutation. Keep conversion ratios, persistence, and item-transfer policy as
    user decisions unless already established.
 3. Read `references/player-topology.md` whenever either identity can own a native
-   subplayer/twin or the switching item can be held by a secondary body.
+   subplayer/twin, a mod-created paired body, or the switching item can be held
+   by a secondary body. Extra-body creation without a live identity change stays
+   with `isaac-players-characters`.
 4. Read `references/health-projection.md` whenever source and target may expose
    different health or charge capabilities.
 
@@ -114,7 +104,7 @@ Use a staged, compensating transition rather than claiming an atomic transaction
   matching REPENTOGON skill only when that dependency is declared.
 - Read `references/validation-matrix.md` before claiming completion.
 
-## Required Output
+## Contract Reference
 
 ```markdown
 ## Character Switch Contract
@@ -134,9 +124,9 @@ Use a staged, compensating transition rather than claiming an atomic transaction
 - User decisions required:
 ```
 
-## Final Review
+## Completion Checks
 
-Report the actual source/target types, owner/partner mapping, health projection,
+Review the actual source/target types, owner/partner mapping, health projection,
 state authority, failure behavior, and evidence level. A passing mock does not
 prove native Lost survival, partner creation/removal, controller binding,
 starting-kit behavior, or save/continue in game.
