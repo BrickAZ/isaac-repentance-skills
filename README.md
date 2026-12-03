@@ -70,11 +70,30 @@ See [the 1.3.1 workflow update](docs/workflow-contracts-1.3.1.md) for persistent
 
 ## Installation
 
-The installation method directly verified by this repository is to install the
-individual skill directories under `skills/`. The repository also includes
-`.codex-plugin/plugin.json`, but this guide does not claim that a GitHub URL or
-plugin-store button can perform one-click installation without a verified public
-installation route.
+Install all 55 skill directories under `skills/` into either the global or a
+project-local skill directory. Skills refer to one another: for example,
+`isaac-passive-collectibles` reads a shared policy from `isaac-mod-context`.
+Installing the complete suite keeps these references available. A custom subset
+requires resolving its cross-skill references and supporting skills yourself.
+
+Copy each complete directory, including `SKILL.md`, `references/`, `scripts/`,
+`evals/`, and other bundled files. Only `skills/` is installed; `deprecated/`
+contains retired copies. The repository also includes `.codex-plugin/plugin.json`;
+the verified installation route documented here is copying the skill directories.
+
+### Get the Source
+
+Git is required for the clone and update commands. On Windows, use PowerShell;
+on macOS or Linux, use a shell such as Bash:
+
+```text
+git clone https://github.com/BrickAZ/isaac-repentance-skills.git
+cd isaac-repentance-skills
+```
+
+Run the following commands from this repository root. The copy commands are for
+a first installation, with no existing copies of this suite at the destination.
+For an existing installation, follow [Updating an Installation](#updating-an-installation).
 
 ### Global Installation
 
@@ -84,49 +103,88 @@ machine.
 Windows PowerShell:
 
 ```powershell
-git clone https://github.com/BrickAZ/isaac-repentance-skills.git
-cd isaac-repentance-skills
 $target = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force $target | Out-Null
-Copy-Item -Recurse -Force ".\skills\isaac-*" $target
+Copy-Item -Recurse ".\skills\isaac-*" $target
 ```
 
 macOS or Linux:
 
 ```bash
-git clone https://github.com/BrickAZ/isaac-repentance-skills.git
-cd isaac-repentance-skills
 mkdir -p ~/.agents/skills
 cp -R skills/isaac-* ~/.agents/skills/
 ```
 
-If matching skill directories already exist, these commands update their files.
-Back up any important local customizations first. After installing or updating,
-open a new Codex task so the skills can be discovered again.
-
 ### Project-Local Installation
 
-You can instead copy the required directories from `skills/` into the target
-mod's project-local skill directory:
+To make the suite available within one mod project, copy all 55 directories into
+`<mod-root>/.agents/skills/`. Replace the example mod path with your actual project.
 
-```text
-<mod-root>/.agents/skills/
+Windows PowerShell:
+
+```powershell
+$modRoot = "C:\path\to\your-mod"
+$target = Join-Path $modRoot ".agents\skills"
+New-Item -ItemType Directory -Force $target | Out-Null
+Copy-Item -Recurse ".\skills\isaac-*" $target
 ```
 
-This limits the installation to that project and is useful for isolated testing.
-Do not copy only `SKILL.md`; the accompanying `references/`, `scripts/`, `evals/`,
-and other files are part of the skill contract.
+macOS or Linux:
+
+```bash
+mod_root="/path/to/your-mod"
+mkdir -p "$mod_root/.agents/skills"
+cp -R skills/isaac-* "$mod_root/.agents/skills/"
+```
+
+### Updating an Installation
+
+Copying over existing directories merges their contents. Files removed from a
+new release can remain installed and cause the parity check to fail. Replace the
+suite's old directories as complete units:
+
+1. In your source checkout, preserve any local edits, then run `git switch main`
+   and `git pull --ff-only`. Resolve any Git errors before installing from it.
+2. Locate the installation you actually use: the global directory or the target
+   mod's `.agents/skills/` directory.
+3. Create a backup outside every skill discovery directory, for example
+   `~/isaac-skills-backup-<date>/`. Move the installed directories whose names
+   match the current repository's `skills/` directories into that backup.
+   Preserve unrelated skills, project extensions, and personal policies. If a
+   release removes an entire skill, use its release notes or your previous source
+   checkout to identify and move that retired directory too.
+4. Repeat the global or project-local copy commands above. Keep the backup until
+   verification succeeds; review local customizations before reapplying them.
+5. Run the installation parity check against that same destination. It compares
+   every current source package, so it expects the full suite. Separate installed
+   directories absent from the source are outside this check's scope.
+
+After installing or updating, open a new Codex task so the skills can be
+discovered again.
 
 ### Verify an Installation
 
-From the repository root, run:
+The `.ps1` checks below are verified on Windows with Windows PowerShell. A
+PowerShell 7 installation on Windows can use `pwsh` in place of `powershell`.
+The macOS/Linux copy commands above do not establish that these check scripts
+are portable; their execution on those platforms remains unverified.
+
+From the repository root, check the default global installation:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests/test-installed-skill-parity.ps1
 ```
 
-This compares the repository with the default global skill directory. It proves
-file parity, not that a particular Isaac mod has passed in-game testing.
+For a project-local installation, pass its actual skill directory:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/test-installed-skill-parity.ps1 -InstalledSkillRoot "C:\path\to\your-mod\.agents\skills"
+```
+
+This check needs PowerShell, but no Python or `quick_validate.py`. It checks for
+missing packages/files, changed contents, and stale extra files inside the
+current suite's packages. It proves file parity with this checkout, not Codex
+discovery or in-game behavior. The repository audit below is a separate check.
 
 ## Quick Start
 
@@ -313,13 +371,41 @@ take priority over general guidance.
 
 ## Validation and Evidence Boundaries
 
-Repository checks validate frontmatter, internal references, TBD contracts, router
-coverage, eval schemas, offline third-party API references, evidence matrices, and
-installed-file parity for all 55 skills.
+Run checks from the repository root. They have separate responsibilities:
+
+| Check | What it checks | Requirements |
+| --- | --- | --- |
+| `tests/test-skill-repository.ps1` | The 55 source packages: shared-policy and internal references, router/README coverage, required eval fields, bundled compatibility references, evidence-matrix entries, and frontmatter through the external validator | PowerShell; Python 3 and `quick_validate.py` for the full check |
+| `tests/test-installed-skill-parity.ps1` | The installed copies of every current source package | PowerShell and the actual installation path |
+| Lua example tests below | The documented module and UI factories under explicit test doubles | A compatible Lua interpreter on `PATH` |
+
+The repository audit does not invoke installation parity or the Lua examples.
+For the full repository audit, use Python 3 with PyYAML available in that same
+interpreter and the `quick_validate.py` script supplied by Codex's `skill-creator`.
+That script is external to this repository. By default the audit searches for
+Python and uses `~/.codex/skills/.system/skill-creator/scripts/quick_validate.py`.
+With those requirements available on Windows, run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests/test-skill-repository.ps1
 ```
+
+If automatic discovery does not match your installation, supply the existing
+executable and validator paths explicitly:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/test-skill-repository.ps1 -Python "C:\path\to\python.exe" -QuickValidate "C:\path\to\quick_validate.py"
+```
+
+Without Python or the external validator, run the remaining repository checks:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/test-skill-repository.ps1 -SkipQuickValidate
+```
+
+`-SkipQuickValidate` skips the external frontmatter validation. Report that
+omission even if the remaining checks pass. Use the separate
+[installation check](#verify-an-installation) to compare installed files.
 
 On Windows, the validation script enables UTF-8 for `quick_validate.py` so the
 system GBK code page does not misclassify valid Chinese text as an encoding error.

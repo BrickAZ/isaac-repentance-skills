@@ -48,56 +48,108 @@ CuerLib、EID、MCM、StageAPI、REPENTOGON 等均不被默认视为必需前置
 
 ## 安装
 
-当前由仓库直接验证的方式是安装 `skills/` 下的各个 Skill 目录。仓库同时包含
-`.codex-plugin/plugin.json`，但在没有可验证的一键安装入口时，本说明不假设
-GitHub URL 或插件商店按钮能够自动完成安装。
+将 `skills/` 下全部 55 个 Skill 目录安装到全局或项目目录。技能之间会相互引用，
+例如 `isaac-passive-collectibles` 会读取 `isaac-mod-context` 中的共享规则；
+安装完整套件可以保留这些引用。自行精简安装时，需要一并解决跨包引用和辅助技能依赖。
+
+每个目录都应完整复制，包括 `SKILL.md`、`references/`、`scripts/`、`evals/`
+和其他配套文件。安装来源仅为 `skills/`，`deprecated/` 保存的是退役副本。
+仓库也包含 `.codex-plugin/plugin.json`；这里提供的已验证安装方式是复制技能目录。
+
+### 获取源码
+
+克隆和更新命令需要 Git。Windows 使用 PowerShell，macOS 或 Linux 使用 Bash 等 shell：
+
+```text
+git clone https://github.com/BrickAZ/isaac-repentance-skills.git
+cd isaac-repentance-skills
+```
+
+后续命令都从这个仓库根目录运行。下面的复制命令用于目标位置尚未安装本套件的情况；
+已有安装请按[更新已有安装](#更新已有安装)操作。
 
 ### 全局安装
 
 全局安装后，这些 Skills 可供本机的 Codex 项目使用。
 
+Windows PowerShell：
+
 ```powershell
-git clone https://github.com/BrickAZ/isaac-repentance-skills.git
-cd isaac-repentance-skills
 $target = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force $target | Out-Null
-Copy-Item -Recurse -Force ".\skills\isaac-*" $target
+Copy-Item -Recurse ".\skills\isaac-*" $target
 ```
 
 macOS 或 Linux：
 
 ```bash
-git clone https://github.com/BrickAZ/isaac-repentance-skills.git
-cd isaac-repentance-skills
 mkdir -p ~/.agents/skills
 cp -R skills/isaac-* ~/.agents/skills/
 ```
 
-如目标位置已有同名 Skill，上述命令会更新其文件。重要的本地自定义内容应先备份。
-安装或更新后，重新打开一个 Codex 任务，让 Codex 重新发现 Skills。
-
 ### 仅安装到一个项目
 
-也可以把 `skills/` 下需要的 Skill 目录复制到目标模组的：
+将全部 55 个目录复制到 `<mod-root>/.agents/skills/`，即可在该模组项目内使用。
+请将示例模组路径替换为实际项目路径。
 
-```text
-<mod-root>/.agents/skills/
+Windows PowerShell：
+
+```powershell
+$modRoot = "C:\path\to\your-mod"
+$target = Join-Path $modRoot ".agents\skills"
+New-Item -ItemType Directory -Force $target | Out-Null
+Copy-Item -Recurse ".\skills\isaac-*" $target
 ```
 
-这种方式只影响该项目，适合隔离测试或不希望全局安装的使用者。不要只复制
-`SKILL.md`；Skill 目录内的 `references/`、`scripts/`、`evals/` 和其他配套文件
-也属于合同的一部分。
+macOS 或 Linux：
+
+```bash
+mod_root="/path/to/your-mod"
+mkdir -p "$mod_root/.agents/skills"
+cp -R skills/isaac-* "$mod_root/.agents/skills/"
+```
+
+### 更新已有安装
+
+向现有目录覆盖复制会合并内容，新版已经删除的文件可能继续留在安装目录中，导致
+一致性检查失败。更新时按完整目录替换本套件的旧包：
+
+1. 在源码 checkout 中先妥善保存本地修改，再运行 `git switch main` 和
+   `git pull --ff-only`。若 Git 报错，解决后再使用该源码安装。
+2. 确认实际使用的安装位置：全局目录，或目标模组的 `.agents/skills/`。
+3. 在所有 Skill 发现目录之外创建备份，例如 `~/isaac-skills-backup-<日期>/`。
+   将安装位置中与当前仓库 `skills/` 下目录同名的旧包整体移入备份。
+   保留无关技能、项目扩展和个人策略。如果某次发布移除了整个技能，依据更新说明或
+   上一版源码确认其名称，再将对应退役目录一并移入备份。
+4. 重新执行上面的全局或项目内复制命令。检查通过前保留备份；本地自定义内容应先
+   对照新版审核，再决定是否恢复。
+5. 对同一安装位置运行安装一致性检查。它会比较当前源码中的每个包，因此预期安装
+   完整套件；源码中不存在的其他独立安装目录不在此检查范围内。
+
+安装或更新后，重新打开一个 Codex 任务，让 Codex 重新发现 Skills。
 
 ### 检查安装是否完整
 
-从仓库根目录运行：
+下列 `.ps1` 检查已经在 Windows 的 Windows PowerShell 下验证。
+Windows 上安装 PowerShell 7 后，也可以将命令中的 `powershell` 换为 `pwsh`。
+上面的 macOS/Linux 复制命令不代表检查脚本已经具备跨平台验证结果；这些脚本在
+macOS/Linux 上的执行情况仍未验证。
+
+从仓库根目录检查默认全局安装：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests/test-installed-skill-parity.ps1
 ```
 
-这个检查比较仓库版本与默认全局安装目录。它证明文件一致，不证明某个具体模组已经
-通过游戏内测试。
+项目内安装需要传入实际的 Skill 目录：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/test-installed-skill-parity.ps1 -InstalledSkillRoot "C:\path\to\your-mod\.agents\skills"
+```
+
+此检查只需要 PowerShell，不需要 Python 或 `quick_validate.py`。它检查当前套件中
+缺失的包与文件、内容差异，以及包内残留的多余文件。通过说明安装文件与本次 checkout
+一致，不证明 Codex 已发现技能或游戏行为正确；下文的仓库审计需要单独运行。
 
 ## 快速使用
 
@@ -276,12 +328,38 @@ Skills 提供的是决策合同，不是固定代码模板。目标项目已经�
 
 ## 验证与证据边界
 
-仓库级检查会验证 55 个 Skill 的 frontmatter、内部引用、TBD 合同、路由覆盖、
-eval schema、离线第三方 API 参考、证据矩阵和已安装文件一致性。
+检查都从仓库根目录运行，各自负责不同范围：
+
+| 检查 | 检查范围 | 环境要求 |
+| --- | --- | --- |
+| `tests/test-skill-repository.ps1` | 55 个源码包的共享规则与内部引用、路由和 README 覆盖、eval 必填字段、兼容技能附带参考文件、证据矩阵条目，以及通过外部校验器检查 frontmatter | PowerShell；完整检查还需要 Python 3 和 `quick_validate.py` |
+| `tests/test-installed-skill-parity.ps1` | 当前全部源码包对应的安装副本 | PowerShell 和实际安装路径 |
+| 下方 Lua 示例测试 | 使用明确的测试替身验证文档中的模块与 UI 工厂 | `PATH` 上可用的兼容 Lua 解释器 |
+
+仓库审计不会调用安装一致性检查或 Lua 示例测试。完整仓库审计需要 Python 3、
+安装在同一解释器环境中的 PyYAML，以及 Codex 的 `skill-creator` 提供的
+`quick_validate.py`；这个校验器不随本仓库分发。脚本默认查找 Python，并使用
+`~/.codex/skills/.system/skill-creator/scripts/quick_validate.py`。
+Windows 上具备这些环境后，运行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests/test-skill-repository.ps1
 ```
+
+自动发现与实际安装位置不符时，显式传入现有解释器和校验器的路径：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/test-skill-repository.ps1 -Python "C:\path\to\python.exe" -QuickValidate "C:\path\to\quick_validate.py"
+```
+
+缺少 Python 或外部校验器时，可以运行其余仓库检查：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/test-skill-repository.ps1 -SkipQuickValidate
+```
+
+`-SkipQuickValidate` 会跳过外部校验器提供的 frontmatter 验证；其余检查通过时，
+仍应报告这一遗漏。安装文件需要另外运行[安装一致性检查](#检查安装是否完整)。
 
 在 Windows 下，校验脚本会为 `quick_validate.py` 启用 UTF-8，避免系统 GBK 将
 合法中文误判为编码错误。
@@ -312,7 +390,8 @@ lua skills/isaac-repentogon-ui/tests/test-developer-panel.lua
 ```text
 .codex-plugin/plugin.json  Codex plugin 清单
 skills/                    55 个通用 Isaac Skills
-docs/                      eval schema 与证据矩阵
+deprecated/                退役副本，不安装或加载
+docs/                      eval schema、证据矩阵与更新说明
 tests/                     仓库审计和安装一致性检查
 AGENTS.md                  维护本仓库时必须遵守的 AI 边界
 README.md                  英文说明
